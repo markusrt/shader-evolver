@@ -1,0 +1,42 @@
+<?xml version="1.0" standalone="yes"?>
+<parameters>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>v.xyz</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>normalVec</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>eyeToVert</variable>
+  </parameter>
+  
+  <parameter>
+    <init>NONE</init>
+    <type>float</type>
+    <variable>theta</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.reflectVec.xyz</variable>
+    <access>OUT</access>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.refractVec.xyz</variable>
+    <access>OUT</access>
+  </parameter>
+    <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.fresnelTerm.xyz</variable>
+    <access>OUT</access>
+  </parameter>
+</parameters>
