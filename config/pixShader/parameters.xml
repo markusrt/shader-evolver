@@ -1,0 +1,43 @@
+<?xml version="1.0" standalone="yes"?>
+<parameters>
+  <parameter>
+    <init>IN.color0;</init>
+    <type>float4</type>
+    <variable>col</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float4</type>
+    <variable>OUT.color</variable>
+    <access>OUT</access>
+  </parameter>
+  <parameter>
+    <init>tex2D(tex0, (float3)IN.texcoord0 );</init>
+    <type>float4</type>
+    <variable>text0</variable>
+  </parameter>
+  <parameter>
+    <init>tex2D(tex1, (float3)IN.texcoord1 );</init>
+    <type>float4</type>
+    <variable>text1</variable>
+  </parameter>
+  
+  <!--!!! either cube mapping or 2D texture mapping
+          both does not work (on Geforce 4200) -->
+  <!--
+  <parameter>
+    <init>texCUBE( environmentMaps[1], IN.texcoord1 ); </init>
+    <type>float4</type>
+    <variable>reflectColor</variable>
+  </parameter>
+  <parameter>
+    <init>texCUBE( environmentMaps[0], IN.texcoord0 );</init>
+    <type>float4</type>
+    <variable>refractColor</variable>
+  </parameter>
+  <parameter>
+    <init>lerp( refractColor, reflectColor, IN.color0 );</init>
+    <type>float4</type>
+    <variable>reflectRefract</variable>
+  </parameter>-->
+</parameters>
