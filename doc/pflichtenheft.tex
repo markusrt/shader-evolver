@@ -1,0 +1,167 @@
+\documentclass[12pt,a4paper,titlepage]{scrartcl}
+\usepackage{times,ngerman}
+\usepackage[latin1]{inputenc}
+\usepackage{hyperref}
+\usepackage{psfig}
+\hypersetup{backref, colorlinks=true, urlcolor=blue, linkcolor=blue}
+
+\begin{document}
+\title{Evolution von Pixel-- und Vertex--Shader--Programmen\\[2mm]
+  (Pflichtenheft)}
+\author{Markus Reinhardt}
+\subject{Projektpraktikum\\[5mm]
+Universität Würzburg\\
+Lehrstuhl für Informatik II\\
+Prof.\ Dr.\ Jürgen Albert\\[5mm]
+Betreuer: Dr.\ Marc Ebner}
+\date{\today}
+\maketitle
+\pagebreak
+\section{Aufgabenstellung}
+Ziel dieses Projektpraktikums ist es, herauszufinden inwieweit sich 
+Pixel-- bzw. Vertexshader durch genetische Algorithmen evolvieren 
+lassen.\\\\Shader sind kleine Programme, welche entweder in Assembler oder 
+einer Hochsprache (Cg, GLSL) geschrieben werden. Sie können in der 
+GPU\footnote{graphics processing unit} moderner Grafikkarten ausgeführt werden 
+und haben den Vorteil, dass der Prozessor des PCs bei Geometrie-- und 
+Texturberechnungen entlastet wird.\\\\
+Für die Darstellung der Individuen wird eine lineare Repräsentation gewählt.
+Die kleinste Einheit in diesen Zahlenketten oder auch Genomen soll ein 
+Integerwert sein, welcher je nach Kontext entweder als Opcode oder als 
+Parameter interpretiert wird. Die dadurch entstehenden Individuen sind 
+somit lineare Programme, welche durch Kreuzung und Mutation der zugrunde 
+liegenden Genome evolviert werden.\\\\
+Die Initialisierung einer Population geschieht durch zufällige Generierung 
+von Zahlenketten. Diese werden in einen Shader übersetzt und auf dem 
+Bildschirm dargestellt. Über eine grafische Oberfläche muss
+der Benutzer die generierten Effekte mit einem Fitnesswert versehen. Die 
+Population wird im folgenden evolviert und dem Benutzer erneut präsentiert.\\\\
+Wenn der gewünschte Shader auf diese Art entstanden ist, kann man den 
+zugrunde liegenden Code sowohl als Zahlenfolge, wie auch als Cg--Quellcode 
+abspeichern.  
+
+\section{Funktionelle Anforderungen}
+\subsection{Mussfunktionalität}
+    
+\begin{itemize}
+  \item Initialisierung der Population mit zufällig erzeugten Individuen oder
+    durch Einlesen einer oder mehrerer zuvor erzeugten Individuen
+  \item Möglichkeit einen lineare Repräsentation eines Individuums  in einen 
+    lauffähigen Pixel-- bzw. Vertexshader umzuwandeln.
+  \item Evolution der Shader mit
+    GAlib\footnote{\url{http://lancet.mit.edu/ga/}}:\\
+    Zur Evolution wird lineare Repräsentation gewählt. Die kleinste 
+    Einheit wird ein Integer sein. Die Software muss gewährleisten, dass 
+    die erzeugten Shader lauffähig sind.
+  \item Abspeicherungsmöglichkeit von sogenannten Checkpoints. Dies sind 
+    Dateien, welche den kompletten Datenbestand einer laufenden Evolution
+    beinhalten.
+  \begin{figure} 
+    \centerline{
+    \psfig{figure=./gfx/screenshot1.ps,width=20em}}
+    \caption{Screenshot der Benutzeroberfläche}
+    \label{screenshot1}
+  \end{figure}
+  \item einfache Benutzeroberfläche (Abb. \ref{screenshot1}) realisiert mit
+    OpenGL\footnote{\url{http://www.opengl.org}} und
+    GLUT\footnote{\url{
+      http://www.opengl.org/resources/libraries/glut.html}}:\\
+    Die Anwendung zeigt dem Benutzer eine bestimmte Anzahl von Shadern an, 
+    welche auf dreidimensionale Objekte angewendet werden.
+    \begin{itemize}
+     \item Darstellung von Rechtecken
+     \item Darstellung von tesselierten Rechtecken
+     \item Darstellung von Kugeln
+     \item Darstellung einer Skybox:\\
+       Dies ist ein Würfel, welcher als mit Landschaftsbildern texturiert ist.
+       Man kann diese Texturen z.B. für Environment--Mapping (die Spiegelung der
+       Umgebung in einem Objekt) verwenden.
+    \end{itemize}
+  \item Fitnessbewertung der Effekte durch den Anwender:\\
+    unter jedem Shader wird ein Fitnesswert dargestellt, welcher sich
+    mit der Maus verändern lässt. Je nach "`usability"' wird die Art und 
+    Weise der Bewertung noch angepasst.
+  \item Konfiguration der Anwendung über externe Dateien:\\
+    Sowohl der zur Evolution zu verwendende Instruktionssatz als auch die
+    Parameter sollten sich anpassen lassen ohne die Anwendung neu kompilieren
+    zu müssen. Des weiteren soll es möglich sein die Anzahl der angezeigten
+    Individuen sowie die Größe des Darstellungsbereichs anzupassen.
+\end{itemize}\pagebreak
+\subsection{Wunschfunktionalität}
+\begin{itemize}
+  \item existierende Shader einlesen und evolvieren:\\
+    Dazu müssten bestehende Shader natürlich erst in einen lineare Zahlenfolge 
+    umgewandelt werden. Dies kann je nach Funktionsumfang der möglichen Opcodes 
+    nur bedingt funktionieren.
+  \item Steigerung der Shaderkomplexität:\\
+    Da die verschiedenen Grafikkarten unterschiedliche Leistung erbringen können
+    ist man bei der Erstellung der Shader an die Möglichkeiten der Hardware
+    gebunden. Die Software an die Fähigkeiten der neuesten Hardware anzupassen
+    ist daher noch eine Erweiterungsoption.
+  \item Darstellung von beliebigen Objekten:\\
+    Neben den oben genannten primitiven Objekten wäre es sinnvoll auch 
+    komplexere Objekte darzustellen, welche als Datei in einem 3D--Format 
+    vorliegen.
+\end{itemize}
+\pagebreak
+\section{Produktumgebung}
+\subsection{Hardwareumgebung}
+\subsubsection*{Minimales System:}
+\begin{itemize}
+  \item Prozessor der Intel Pentium/Celeron--Produktfamilie, der AMD 
+    Athlon/Duron--Produktfamilie oder kompatible mit 1200 MHz
+  \item 128 MB Arbeitsspeicher
+  \item Grafikkarte, welche die OpenGL Extension
+    GL\_ARB\_VERTEX\_PROGRAM\footnote{
+    \url{
+      http://oss.sgi.com/projects/ogl-sample/registry/ARB/vertex\_program.txt}}
+    \\und GL\_NV\_register\_combiners\footnote{
+    \url{
+      http://oss.sgi.com/projects/ogl-sample/registry/NV/
+      register\_combiners.txt}} 
+    (Üblicherweise Geforce 4x aufwärts) unterstützt
+\end{itemize}
+\subsubsection*{Empfohlenes System:}
+\begin{itemize}
+  \item Prozessor Intel Pentium/Celeron--Produktfamilie, der AMD 
+    Athlon/Duron--Produktfamilie oder kompatible mit 2400 MHz
+  \item 256 MB Arbeitsspeicher
+  \item Grafikkarte, welche die OpenGL Extension
+    GL\_ARB\_VERTEX\_PROGRAM\footnote{
+    \url{
+    http://oss.sgi.com/projects/ogl-sample/registry/ARB/vertex\_program.txt}}
+    \\und GL\_ARB\_FRAGMENT\_PROGRAM\footnote{
+    \url{
+    http://oss.sgi.com/projects/ogl-sample/registry/ARB/fragment\_program.txt}} 
+    (Üblicherweise Geforce FX und Radeon9500 aufwärts) unterstützt
+\end{itemize}
+\subsection{Softwareumgebung}
+Das Programm muss auf Linux lauffähig sein. Dies ist dadurch gewährleistet,
+dass nur Bibliotheken und Schnittstellen verwenden werden die auch unter Linux
+vorhanden sind (OpenGL und GLUT). Durch die Entwicklung mit der freien Entwicklungsumgebung Dev--C++\footnote{
+\url{http://www.bloodshed.net/devcpp.html}} wird auch ein Kompilieren unter 
+Windows möglich sein.
+\pagebreak
+\section{Entwicklungsumgebung}
+\subsubsection*{Compiler:}
+gcc\footnote{\url{http://gcc.gnu.org/}} unter Linux bzw. Windows.
+\subsubsection*{Software:}
+Dev--C++
+\subsubsection*{Zusatzmodule:}
+\begin{itemize}
+  \item OpenGL-- und GLUT--Bibliotheken für den jeweiligen Compiler.
+  \item CenterPoint - XML\footnote{\url{http://www.cpointc.com/XML/}}
+    zum einlesen der Opcode und Parameterbeschreibungen
+  \item GAlib\footnote{\url{http://lancet.mit.edu/ga/}} zur Evolution
+\end{itemize}
+
+\section{Qualitätsanforderungen}
+\begin{itemize}
+  \item Erweiterbarkeit des verwendeten Shader--Befehlssatzes
+  \item Dokumentation des Quellcodes
+  \item Lauffähigkeit der evolvierten Shaderprogramme
+  \item objektorientierter Quellcode
+  \item einfache Konfigurierbarkeit der Anwendung
+\end{itemize}
+
+\end{document}
