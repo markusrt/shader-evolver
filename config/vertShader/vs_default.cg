@@ -1,0 +1,25 @@
+struct appin {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 normal : NORMAL;
+  float4 texcoord0 : TEXCOORD0;
+};
+
+struct vertout {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 texcoord0 : TEXCOORD0;
+  float4 texcoord1 : TEXCOORD1;
+};
+
+
+vertout main( appin IN, uniform float4x4 modelViewProj, 
+  uniform float4x4 modelViewInverse ) {
+  vertout OUT;
+  float4 v = float4( IN.position.x, IN.position.y, IN.position.z, 1.0f );
+  OUT.color0 = IN.color0;
+  OUT.position = mul( modelViewProj, v );
+  OUT.texcoord0 = IN.texcoord0;
+  OUT.texcoord1 = IN.texcoord0;
+  return OUT;
+}
