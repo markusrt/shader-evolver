@@ -1,0 +1,50 @@
+struct appin {
+  float4 position : POSITION;
+  float4 normal : NORMAL;
+};
+
+struct vertout {
+  float4 position : POSITION;
+  float4 fresnelTerm : COLOR0;
+  float4 refractVec : TEXCOORD0;
+  float4 reflectVec : TEXCOORD1;
+};
+
+fixed fast_fresnel( float3 I, float3 N, float3 fresnelValues ) {
+    fixed power = fresnelValues.x;
+    fixed scale = fresnelValues.y;
+    fixed bias = fresnelValues.z;
+
+    return bias + pow(1.0 - dot(I, N), power) * scale;
+}
+
+vertout main( appin IN, 
+              uniform float4x4 modelViewProj,
+              uniform float4x4 modelView,
+              uniform float4x4 modelViewInverse ) {
+  vertout OUT;
+  float theta = 1.05f;
+  float4 v = mul(modelViewProj, IN.position); 	
+  OUT.position = v;
+
+  // convert the position and normal into appropriate spaces
+	float3 eyeToVert = mul(modelView, IN.position).xyz;
+	eyeToVert = normalize(eyeToVert);
+	
+  float3 normalVec = mul(modelViewInverse, IN.normal).xyz;
+	normalVec = normalize(normalVec);
+  
+%GENERATED_SHADER%
+  
+	// calculate refraction
+	//OUT.refractVec.xyz = refract(eyeToVert, normalVec, theta);
+	OUT.refractVec.w = 1;
+
+	// calculate reflection
+  //OUT.reflectVec.xyz = reflect(eyeToVert, normalVec);
+  OUT.reflectVec.w = 1;
+
+  // calculate fresnel term
+  OUT.fresnelTerm = fast_fresnel(-eyeToVert, normalVec, float3(2.0, 2.0, 0.1));
+  return OUT;
+}
