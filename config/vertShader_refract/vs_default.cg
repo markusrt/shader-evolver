@@ -1,0 +1,68 @@
+/*********************************************************************NVMH3****
+Path:  SDK\MEDIA\programs\cg_refract
+File:  cg_refract_vertex.cg
+
+Copyright NVIDIA Corporation 2002
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THIS SOFTWARE IS PROVIDED
+*AS IS* AND NVIDIA AND ITS SUPPLIERS DISCLAIM ALL WARRANTIES, EITHER EXPRESS
+OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS FOR A PARTICULAR PURPOSE.  IN NO EVENT SHALL NVIDIA OR ITS SUPPLIERS
+BE LIABLE FOR ANY SPECIAL, INCIDENTAL, INDIRECT, OR CONSEQUENTIAL DAMAGES
+WHATSOEVER (INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOSS OF BUSINESS PROFITS,
+BUSINESS INTERRUPTION, LOSS OF BUSINESS INFORMATION, OR ANY OTHER PECUNIARY LOSS)
+ARISING OUT OF THE USE OF OR INABILITY TO USE THIS SOFTWARE, EVEN IF NVIDIA HAS
+BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+
+Comments:
+
+******************************************************************************/
+
+struct appin {
+  float4 position : POSITION;
+  float4 normal : NORMAL;
+};
+
+struct vertout {
+  float4 position : POSITION;
+  float4 fresnelTerm : COLOR0;
+  float4 refractVec : TEXCOORD0;
+  float4 reflectVec : TEXCOORD1;
+};
+
+fixed fast_fresnel( float3 I, float3 N, float3 fresnelValues ) {
+    fixed power = fresnelValues.x;
+    fixed scale = fresnelValues.y;
+    fixed bias = fresnelValues.z;
+
+    return bias + pow(1.0 - dot(I, N), power) * scale;
+}
+
+vertout main( appin IN, 
+              uniform float4x4 modelViewProj,
+              uniform float4x4 modelView,
+              uniform float4x4 modelViewInverse ) {
+  vertout OUT;
+  float theta = 1.05f;	
+  OUT.position = mul(modelViewProj, IN.position);
+
+  // convert the position and normal into appropriate spaces
+	float3 eyeToVert = mul(modelView, IN.position).xyz;
+	eyeToVert = normalize(eyeToVert);
+	
+  float3 normalVec = mul(modelViewInverse, IN.normal).xyz;
+	normalVec = normalize(normalVec);
+  
+	// calculate refraction
+	OUT.refractVec.xyz = refract(eyeToVert, normalVec, theta);
+	OUT.refractVec.w = 1;
+
+	// calculate reflection
+  OUT.reflectVec.xyz = reflect(eyeToVert, normalVec);
+  OUT.reflectVec.w = 1;
+
+  // calculate fresnel term
+  OUT.fresnelTerm = fast_fresnel(-eyeToVert, normalVec, float3(2.0, 2.0, 0.1));
+  return OUT;
+}
+

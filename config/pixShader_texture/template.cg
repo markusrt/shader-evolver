@@ -1,0 +1,16 @@
+struct vertout {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 texcoord0 : TEXCOORD0;
+  float4 texcoord1 : TEXCOORD1;
+};
+
+struct pixout {
+  float4 color : COLOR;
+};
+
+pixout main(vertout IN, uniform sampler2D tex0, uniform sampler2D tex1 ) {
+  pixout OUT;
+%GENERATED_SHADER%
+  return OUT;
+}

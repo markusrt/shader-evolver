@@ -1,0 +1,51 @@
+struct appin {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 normal : NORMAL;
+  float4 texcoord0 : TEXCOORD0;
+};
+
+struct vertout {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 texcoord0 : TEXCOORD0;
+  float4 texcoord1 : TEXCOORD1;
+};
+
+vertout main( appin IN, uniform float4x4 modelViewProj,
+  uniform float4x4 modelViewInverse, uniform float animator ) { 
+  vertout OUT; 
+  float4 v = IN.position; 
+  float3 normalVec = normalize( mul( modelViewInverse, IN.normal ).xyz );
+  float3 lightVec = normalize( float3( 0.0, 0.3, 0.5 ) );
+  float3 eyeVec = float3( 0.0, 0.0, 1.0 );
+  float3 halfVec = normalize( lightVec + eyeVec );
+  
+  float diffuse = dot( normalVec, lightVec );
+  float3 diffuseMaterial = float3( 0.2, 0.2, 1.0 );
+  float specular = dot( normalVec, halfVec );
+  float3 specularMaterial = float3( .5, .5, 1.0 );
+  float3 ambient = float3( 0.0, 0.0, 0.0 );
+  
+  float3 lighting = lit( diffuse, specular, 32 );
+  
+  v = mul( modelViewProj, v );
+  
+  OUT.position = v;
+  OUT.texcoord0 = IN.texcoord0;
+  OUT.texcoord1 = IN.texcoord0;
+
+  OUT.color0.rgb = ambient+lighting.y * diffuseMaterial + lighting.z * 
+    specularMaterial;
+  OUT.color0.a = 1.0f;
+
+  return OUT;
+}
+
+
+
+
+/*
+TODO;
+  Experimente
+*/
