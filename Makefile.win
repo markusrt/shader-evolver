@@ -1,0 +1,129 @@
+# Project: Shader-Evolver
+# Makefile created by Dev-C++ 4.9.9.2
+
+CPP  = g++.exe
+CC   = gcc.exe
+WINDRES = windres.exe
+RES  = 
+OBJ  = ./obj/Datatypes.o ./obj/FrameWindow.o ./obj/GlutWrapper.o ./obj/Main.o ./obj/TextureManager.o ./obj/ShaderWindow.o ./obj/Ltga.o ./obj/Operators.o ./obj/Syntax.o ./obj/Operator.o ./obj/Parameter.o ./obj/Parameters.o ./obj/Evolution.o ./obj/GA1DArrayGenome.o ./obj/GABaseGA.o ./obj/GAGenome.o ./obj/GAParameter.o ./obj/GAPopulation.o ./obj/garandom.o ./obj/GASimpleGA.o ./obj/GAStatistics.o ./obj/gaerror.o ./obj/GASelector.o ./obj/GAAllele.o ./obj/GAScaling.o ./obj/GuiElement.o ./obj/GuiBox.o ./obj/GuiSlider.o ./obj/GuiInput.o ./obj/GuiButton.o ./obj/GuiText.o ./obj/CgShaderWindow.o ./obj/XGetopt.o ./obj/Logger.o $(RES)
+LINKOBJ  = ./obj/Datatypes.o ./obj/FrameWindow.o ./obj/GlutWrapper.o ./obj/Main.o ./obj/TextureManager.o ./obj/ShaderWindow.o ./obj/Ltga.o ./obj/Operators.o ./obj/Syntax.o ./obj/Operator.o ./obj/Parameter.o ./obj/Parameters.o ./obj/Evolution.o ./obj/GA1DArrayGenome.o ./obj/GABaseGA.o ./obj/GAGenome.o ./obj/GAParameter.o ./obj/GAPopulation.o ./obj/garandom.o ./obj/GASimpleGA.o ./obj/GAStatistics.o ./obj/gaerror.o ./obj/GASelector.o ./obj/GAAllele.o ./obj/GAScaling.o ./obj/GuiElement.o ./obj/GuiBox.o ./obj/GuiSlider.o ./obj/GuiInput.o ./obj/GuiButton.o ./obj/GuiText.o ./obj/CgShaderWindow.o ./obj/XGetopt.o ./obj/Logger.o $(RES)
+LIBS =  -L"lib" -L"./lib/windows" -lopengl32 -lglut32 -lglu32 -lCg -lCgGL -lcslxml  
+INCS =  -I"include"  -I"./include/CXML"  -I"./include" 
+CXXINCS =  -I"include"  -I"./include/CXML"  -I"./include" 
+BIN  = bin/evovs.exe
+CXXFLAGS = $(CXXINCS)   -Wall -fexceptions -fexpensive-optimizations -O3
+CFLAGS = $(INCS)   -Wall -fexceptions -fexpensive-optimizations -O3
+RM = rm -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before bin/evovs.exe all-after
+
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o "bin\evovs.exe" $(LIBS)
+
+./obj/Datatypes.o: source/Datatypes.cpp
+	$(CPP) -c source/Datatypes.cpp -o ./obj/Datatypes.o $(CXXFLAGS)
+
+./obj/FrameWindow.o: source/FrameWindow.cpp
+	$(CPP) -c source/FrameWindow.cpp -o ./obj/FrameWindow.o $(CXXFLAGS)
+
+./obj/GlutWrapper.o: source/GlutWrapper.cpp
+	$(CPP) -c source/GlutWrapper.cpp -o ./obj/GlutWrapper.o $(CXXFLAGS)
+
+./obj/Main.o: source/Main.cpp
+	$(CPP) -c source/Main.cpp -o ./obj/Main.o $(CXXFLAGS)
+
+./obj/TextureManager.o: source/TextureManager.cpp
+	$(CPP) -c source/TextureManager.cpp -o ./obj/TextureManager.o $(CXXFLAGS)
+
+./obj/ShaderWindow.o: source/ShaderWindow.cpp
+	$(CPP) -c source/ShaderWindow.cpp -o ./obj/ShaderWindow.o $(CXXFLAGS)
+
+./obj/Ltga.o: source/Ltga.cpp
+	$(CPP) -c source/Ltga.cpp -o ./obj/Ltga.o $(CXXFLAGS)
+
+./obj/Operators.o: source/Operators.cpp
+	$(CPP) -c source/Operators.cpp -o ./obj/Operators.o $(CXXFLAGS)
+
+./obj/Syntax.o: source/Syntax.cpp
+	$(CPP) -c source/Syntax.cpp -o ./obj/Syntax.o $(CXXFLAGS)
+
+./obj/Operator.o: source/Operator.cpp
+	$(CPP) -c source/Operator.cpp -o ./obj/Operator.o $(CXXFLAGS)
+
+./obj/Parameter.o: source/Parameter.cpp
+	$(CPP) -c source/Parameter.cpp -o ./obj/Parameter.o $(CXXFLAGS)
+
+./obj/Parameters.o: source/Parameters.cpp
+	$(CPP) -c source/Parameters.cpp -o ./obj/Parameters.o $(CXXFLAGS)
+
+./obj/Evolution.o: source/Evolution.cpp
+	$(CPP) -c source/Evolution.cpp -o ./obj/Evolution.o $(CXXFLAGS)
+
+./obj/GA1DArrayGenome.o: source/GA/GA1DArrayGenome.C
+	$(CPP) -c source/GA/GA1DArrayGenome.C -o ./obj/GA1DArrayGenome.o $(CXXFLAGS)
+
+./obj/GABaseGA.o: source/GA/GABaseGA.C
+	$(CPP) -c source/GA/GABaseGA.C -o ./obj/GABaseGA.o $(CXXFLAGS)
+
+./obj/GAGenome.o: source/GA/GAGenome.C
+	$(CPP) -c source/GA/GAGenome.C -o ./obj/GAGenome.o $(CXXFLAGS)
+
+./obj/GAParameter.o: source/GA/GAParameter.C
+	$(CPP) -c source/GA/GAParameter.C -o ./obj/GAParameter.o $(CXXFLAGS)
+
+./obj/GAPopulation.o: source/GA/GAPopulation.C
+	$(CPP) -c source/GA/GAPopulation.C -o ./obj/GAPopulation.o $(CXXFLAGS)
+
+./obj/garandom.o: source/GA/garandom.C
+	$(CPP) -c source/GA/garandom.C -o ./obj/garandom.o $(CXXFLAGS)
+
+./obj/GASimpleGA.o: source/GA/GASimpleGA.C
+	$(CPP) -c source/GA/GASimpleGA.C -o ./obj/GASimpleGA.o $(CXXFLAGS)
+
+./obj/GAStatistics.o: source/GA/GAStatistics.C
+	$(CPP) -c source/GA/GAStatistics.C -o ./obj/GAStatistics.o $(CXXFLAGS)
+
+./obj/gaerror.o: source/GA/gaerror.C
+	$(CPP) -c source/GA/gaerror.C -o ./obj/gaerror.o $(CXXFLAGS)
+
+./obj/GASelector.o: source/GA/GASelector.C
+	$(CPP) -c source/GA/GASelector.C -o ./obj/GASelector.o $(CXXFLAGS)
+
+./obj/GAAllele.o: source/GA/GAAllele.C
+	$(CPP) -c source/GA/GAAllele.C -o ./obj/GAAllele.o $(CXXFLAGS)
+
+./obj/GAScaling.o: source/GA/GAScaling.C
+	$(CPP) -c source/GA/GAScaling.C -o ./obj/GAScaling.o $(CXXFLAGS)
+
+./obj/GuiElement.o: source/GuiElement.cpp
+	$(CPP) -c source/GuiElement.cpp -o ./obj/GuiElement.o $(CXXFLAGS)
+
+./obj/GuiBox.o: source/GuiBox.cpp
+	$(CPP) -c source/GuiBox.cpp -o ./obj/GuiBox.o $(CXXFLAGS)
+
+./obj/GuiSlider.o: source/GuiSlider.cpp
+	$(CPP) -c source/GuiSlider.cpp -o ./obj/GuiSlider.o $(CXXFLAGS)
+
+./obj/GuiInput.o: source/GuiInput.cpp
+	$(CPP) -c source/GuiInput.cpp -o ./obj/GuiInput.o $(CXXFLAGS)
+
+./obj/GuiButton.o: source/GuiButton.cpp
+	$(CPP) -c source/GuiButton.cpp -o ./obj/GuiButton.o $(CXXFLAGS)
+
+./obj/GuiText.o: source/GuiText.cpp
+	$(CPP) -c source/GuiText.cpp -o ./obj/GuiText.o $(CXXFLAGS)
+
+./obj/CgShaderWindow.o: source/CgShaderWindow.cpp
+	$(CPP) -c source/CgShaderWindow.cpp -o ./obj/CgShaderWindow.o $(CXXFLAGS)
+
+./obj/XGetopt.o: source/XGetopt.cpp
+	$(CPP) -c source/XGetopt.cpp -o ./obj/XGetopt.o $(CXXFLAGS)
+
+./obj/Logger.o: source/Logger.cpp
+	$(CPP) -c source/Logger.cpp -o ./obj/Logger.o $(CXXFLAGS)

@@ -1,0 +1,89 @@
+<?xml version="1.0" standalone="yes"?>
+<parameters>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>v.xyz</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>normalVec.xyz</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>eyeVec</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>halfVec</variable>
+  </parameter>
+  <parameter>
+    <init>float3( 0.2, 0.2, 1.0 );</init>
+    <type>float3</type>
+    <variable>diffuseMaterial</variable>
+  </parameter>
+  <parameter>
+    <init>float3( .5, .5, 1.0 );</init>
+    <type>float3</type>
+    <variable>specularMaterial</variable>
+  </parameter>
+  <!--
+  <parameter>
+    <init>float3( 0.0, 0.0, 0.0 );</init>
+    <type>float3</type>
+    <variable>ambient</variable>
+  </parameter>
+
+  
+  <parameter>
+    <init>normalize( lightVec + eyeVec );</init>
+    <type>float4</type>
+    <variable>halfVec</variable>
+  </parameter>
+  <parameter>
+    <init>dot( normalVec, lightVec );</init>
+    <type>float</type>
+    <variable>diffuse</variable>
+  </parameter>
+  
+  <parameter>
+    <init>dot( normalVec, halfVec );</init>
+    <type>float</type>
+    <variable>specular</variable>
+  </parameter>
+
+  <parameter>
+    <init>lit( diffuse, specular, 32 );</init>
+    <type>float4</type>
+    <variable>lighting</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float</type>
+    <variable>animator</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float4</type>
+    <variable>OUT.position</variable>
+    <access>OUT</access>
+  </parameter>
+
+  <parameter>
+    <init>NONE</init>
+    <type>float4</type>
+    <variable>OUT.color1</variable>
+    <access>OUT</access>
+  </parameter>
+
+  <parameter>
+    <init>NONE</init>
+    <type>float4</type>
+    <variable>OUT.texcoord1</variable>
+    <access>OUT</access>
+  </parameter>
+  -->
+</parameters>

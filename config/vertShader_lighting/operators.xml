@@ -1,0 +1,155 @@
+<?xml version="1.0" standalone="yes"?>
+<operators>
+  <operator>
+    <name>Mov</name>
+    <syntax>
+      <command>%1 = %2;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Add</name>
+    <syntax>
+      <command>%1 += %2;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Sub</name>
+    <syntax>
+      <command>%1 -= %2;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Mul</name>
+    <syntax>
+      <command>%1 *= %2;</command>
+    </syntax>
+    <!--
+    <syntax>
+      <command>%1 = dot( %2, %3 );</command>
+      <type>float</type>
+      <type>float4</type>
+      <type>float4</type>
+    </syntax>
+    -->
+  </operator>
+  
+  <!--
+  <operator>
+    <name>Mad</name>
+    <syntax>
+      <command>%1 = %1 * %2 + %3;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Dp4</name>
+    <syntax>
+      <command>%1 = dot( (float4)%1, (float4)%2 );</command>
+    </syntax>
+  </operator>
+
+  <operator>
+    <name>Dst</name>
+    <syntax>
+      <command>%1 = distance( %1, %2 );</command>
+    </syntax>
+  </operator>
+  -->
+  <operator>
+    <name>Sin</name>
+    <syntax>
+      <command>%1 = sin( %1 );</command>
+    </syntax>
+  </operator>
+  <!--
+  <operator>
+    <name>Fmod</name>
+    <syntax>
+      <command>%1 = fmod( %2, %3 );</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Noise</name>
+    <syntax>
+      <command>%1 = noise( %1 );</command>
+    </syntax>
+    <syntax>
+      <command>%1 = noise( (float3)%1 );</command>
+      <type>float4</type>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Expp</name>
+    <syntax>
+      <command>%1 = exp2( %2 );</command>
+    </syntax>
+    <syntax>
+      <command>%1 = exp2( %2.x );</command>
+      <type>float</type>
+      <type>float4</type>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Log</name>
+    <syntax>
+      <command>%1 = log( %2 );</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Lit</name>
+    <syntax>
+      <command>%1 = lit( %2, %3, 32 );</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Max</name>
+    <syntax>
+      <command>%1 = ( %2 &gt;= %3 ) ? %2 : %3;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Min</name>
+    <syntax>
+      <command>%1 = ( %2 &lt; %3 ) ? %2 : %3;</command>
+    </syntax>
+  </operator> 
+  -->
+  <!-- not needed
+  <operator>
+    <name>Rcp</name>
+    <syntax>
+      <command>???</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Rsq</name>
+    <syntax>
+      <command>???</command>
+    </syntax>
+  </operator>
+  Div instead-->
+  <!--
+  <operator>
+    <name>Div</name>
+    <syntax>
+      <command>%1 = %2 / %3;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Sge</name>
+    <syntax>
+      <command>%1 = (float4)( %2 &gt;= %3 ) ? (float4)1 : (float4)0;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Slt</name>
+    <syntax>
+      <command>%1 = (float4)( %2 &lt; %3 ) ? (float4)1 : (float4)0;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Norm</name>
+    <syntax>
+      <command>%1 = normalize( %1 );</command>
+    </syntax>
+  </operator>-->
+</operators>
