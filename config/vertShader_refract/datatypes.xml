@@ -1,0 +1,6 @@
+<?xml version="1.0" standalone="yes"?>
+<datatypes>
+  <type>OPEN</type>
+  <type>float</type>
+  <type>float3</type>
+</datatypes>
