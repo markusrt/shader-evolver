@@ -1,0 +1,23 @@
+struct vertout {
+  float4 position : POSITION;
+  float4 fresnelTerm : COLOR0;
+  float4 refractVec : TEXCOORD0;
+  float4 reflectVec : TEXCOORD1;
+};
+
+struct pixout {
+  float4 color : COLOR;
+};
+
+pixout main( vertout IN, uniform samplerCUBE environmentMaps[2] ) {
+  pixout OUT;
+  float4 refractColor = texCUBE( environmentMaps[0], IN.refractVec ); 
+  float4 reflectColor = texCUBE( environmentMaps[1], IN.reflectVec ); 
+  float4 reflectRefract = 
+    lerp( refractColor, reflectColor, IN.fresnelTerm );
+  
+%GENERATED_SHADER%
+
+  OUT.color.a = 1.0f;
+  return OUT;
+}
