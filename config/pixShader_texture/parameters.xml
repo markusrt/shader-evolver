@@ -1,0 +1,24 @@
+<?xml version="1.0" standalone="yes"?>
+<parameters>
+  <parameter>
+    <init>IN.color0;</init>
+    <type>float4</type>
+    <variable>col</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float4</type>
+    <variable>OUT.color</variable>
+    <access>OUT</access>
+  </parameter>
+  <parameter>
+    <init>tex2D(tex0, IN.texcoord0 );</init>
+    <type>float4</type>
+    <variable>text0</variable>
+  </parameter>
+  <parameter>
+    <init>tex2D(tex1, IN.texcoord1 );</init>
+    <type>float4</type>
+    <variable>text1</variable>
+  </parameter>
+</parameters>
