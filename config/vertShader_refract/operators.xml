@@ -1,0 +1,45 @@
+<?xml version="1.0" standalone="yes"?>
+<operators>
+  <operator>
+    <name>Mov</name>
+    <syntax>
+      <command>%1 = %2;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Add</name>
+    <syntax>
+      <command>%1 += %2;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Sub</name>
+    <syntax>
+      <command>%1 -= %2;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Mul</name>
+    <syntax>
+      <command>%1 *= %2;</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>FastFresnel</name>
+    <syntax>
+      <command>%1 = fast_fresnel(-%2, %3, %4);</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Refract</name>
+    <syntax>
+      <command>%1 = refract(%2, %3, %4);</command>
+    </syntax>
+  </operator>
+  <operator>
+    <name>Reflect</name>
+    <syntax>
+      <command>%1 = reflect(%2, %3);</command>
+    </syntax>
+  </operator>  
+</operators>
