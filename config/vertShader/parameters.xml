@@ -1,0 +1,79 @@
+<?xml version="1.0" standalone="yes"?>
+<parameters>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>v.xyz</variable>
+  </parameter>
+  <parameter>
+    <init>normalize( mul( modelViewInverse, IN.normal ).xyz );</init>
+    <type>float3</type>
+    <variable>normalVec</variable>
+  </parameter>
+  <parameter>
+    <init>float3( 0.0f, 0.0f, 1.0f );</init>
+    <type>float3</type>
+    <variable>eyeVec</variable>
+  </parameter>
+  <parameter>
+    <init>normalize( float3( 0.0, 0.3, 0.5 ) );</init>
+    <type>float3</type>
+    <variable>lightVec</variable>
+  </parameter>
+  <parameter>
+    <init>normalize( lightVec + eyeVec );</init>
+    <type>float3</type>
+    <variable>halfVec</variable>
+  </parameter>
+  <parameter>
+    <init>dot( normalVec, lightVec );</init>
+    <type>float</type>
+    <variable>diffuse</variable>
+  </parameter>
+  <parameter>
+    <init>dot( normalVec, halfVec );</init>
+    <type>float</type>
+    <variable>specular</variable>
+  </parameter>
+  <parameter>
+    <init>lit( diffuse, specular, 32 );</init>
+    <type>float3</type>
+    <variable>lighting</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float</type>
+    <variable>animator</variable>
+  </parameter>
+  <parameter>
+    <init>normalize(mul(modelView, IN.position).xyz);</init>
+    <type>float3</type>
+    <variable>eyeToVert</variable>
+  </parameter>
+  <!--
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.position.xyz</variable>
+    <access>OUT</access>
+  </parameter>
+  -->
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.color0.xyz</variable>
+    <access>OUT</access>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.texcoord0.xyz</variable>
+    <access>OUT</access>
+  </parameter>
+    <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.texcoord1.xyz</variable>
+    <access>OUT</access>
+  </parameter>
+</parameters>

@@ -1,0 +1,34 @@
+struct appin {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 normal : NORMAL;
+  float4 texcoord0 : TEXCOORD0;
+};
+
+struct vertout {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 texcoord0 : TEXCOORD0;
+  float4 texcoord1 : TEXCOORD1;
+};
+
+fixed fast_fresnel( float3 I, float3 N, float3 fresnelValues ) {
+    fixed power = fresnelValues.x;
+    fixed scale = fresnelValues.y;
+    fixed bias = fresnelValues.z;
+
+    return bias + pow(1.0 - dot(I, N), power) * scale;
+}
+
+vertout main( appin IN, uniform float4x4 modelViewProj,
+  uniform float4x4 modelViewInverse, uniform float4x4 modelView, 
+  uniform float animator ) { 
+  vertout OUT;
+  float4 v = mul(modelViewProj, IN.position); 
+  //here goes the generared code don't remove the following tag!
+%GENERATED_SHADER%
+  OUT.position = v;
+  //OUT.texcoord0 = IN.texcoord0;
+  //OUT.texcoord1 = IN.texcoord0;
+  return OUT;
+}
