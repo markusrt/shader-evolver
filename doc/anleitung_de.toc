@@ -1,0 +1,20 @@
+\contentsline {section}{\numberline {1}Shader--Evolver}{3}{section.1}
+\contentsline {subsection}{\numberline {1.1}Systemvoraussetzungen}{3}{subsection.1.1}
+\contentsline {subsection}{\numberline {1.2}Konfigurationsdateien}{3}{subsection.1.2}
+\contentsline {subsubsection}{\numberline {1.2.1}settings.cfg}{3}{subsubsection.1.2.1}
+\contentsline {subsubsection}{\numberline {1.2.2}datatypes.xml}{5}{subsubsection.1.2.2}
+\contentsline {subsubsection}{\numberline {1.2.3}parameters.xml}{5}{subsubsection.1.2.3}
+\contentsline {subsubsection}{\numberline {1.2.4}operators.xml}{6}{subsubsection.1.2.4}
+\contentsline {subsubsection}{\numberline {1.2.5}template.cg}{7}{subsubsection.1.2.5}
+\contentsline {subsection}{\numberline {1.3}Programmoberfl\"ache}{8}{subsection.1.3}
+\contentsline {subsubsection}{\numberline {1.3.1}Befehlszeile (1)}{8}{subsubsection.1.3.1}
+\contentsline {subsubsection}{\numberline {1.3.2}Enter--Schaltfl\"ache (2)}{9}{subsubsection.1.3.2}
+\contentsline {subsubsection}{\numberline {1.3.3}Speicherregister (3) und (4)}{9}{subsubsection.1.3.3}
+\contentsline {subsubsection}{\numberline {1.3.4}Evolutions--Schaltfl\"ache (5)}{10}{subsubsection.1.3.4}
+\contentsline {subsubsection}{\numberline {1.3.5}Undo--Schaltfl\"ache (6)}{10}{subsubsection.1.3.5}
+\contentsline {subsubsection}{\numberline {1.3.6}Markiertes Individuum (7)}{10}{subsubsection.1.3.6}
+\contentsline {subsubsection}{\numberline {1.3.7}Fitness--Slider (8)}{10}{subsubsection.1.3.7}
+\contentsline {subsection}{\numberline {1.4}Komandozeilenparameter}{10}{subsection.1.4}
+\contentsline {subsection}{\numberline {1.5}Tastaturbefehle}{10}{subsection.1.5}
+\contentsline {subsection}{\numberline {1.6}Verzeichnisstruktur}{11}{subsection.1.6}
+\contentsline {section}{\numberline {2}Entwicklungsumgebung}{12}{section.2}

@@ -1,0 +1,50 @@
+\BOOKMARK [1][]{section.1}{1 Einleitung}{}
+\BOOKMARK [1][]{section.2}{2 Grundlagen}{}
+\BOOKMARK [2][]{subsection.2.1}{2.1 Evolution\344re Algorithmen}{section.2}
+\BOOKMARK [3][]{subsubsection.2.1.1}{2.1.1 Repr\344sentation von Individuen}{subsection.2.1}
+\BOOKMARK [3][]{subsubsection.2.1.2}{2.1.2 Selektionsverfahren}{subsection.2.1}
+\BOOKMARK [3][]{subsubsection.2.1.3}{2.1.3 Crossover und Mutation}{subsection.2.1}
+\BOOKMARK [2][]{subsection.2.2}{2.2 Shader Programme}{section.2}
+\BOOKMARK [3][]{subsubsection.2.2.1}{2.2.1 Vertex Shader}{subsection.2.2}
+\BOOKMARK [3][]{subsubsection.2.2.2}{2.2.2 Pixel Shader}{subsection.2.2}
+\BOOKMARK [2][]{subsection.2.3}{2.3 Shader--Hochsprache Cg}{section.2}
+\BOOKMARK [3][]{subsubsection.2.3.1}{2.3.1 Beispiel -- Beleuchtungsshader}{subsection.2.3}
+\BOOKMARK [1][]{section.3}{3 Evolution von Vertex-- und Pixel Shadern}{}
+\BOOKMARK [2][]{subsection.3.1}{3.1 Repr\344sentation eines Programms als Individuum}{section.3}
+\BOOKMARK [3][]{subsubsection.3.1.1}{3.1.1 Integerfolgen werden zum Programm}{subsection.3.1}
+\BOOKMARK [3][]{subsubsection.3.1.2}{3.1.2 Beispiel -- Erzeugung einer Befehlsfolge aus einem Individuum:}{subsection.3.1}
+\BOOKMARK [3][]{subsubsection.3.1.3}{3.1.3 Wieviel Parameter braucht ein Befehl}{subsection.3.1}
+\BOOKMARK [2][]{subsection.3.2}{3.2 Erzeugung eines g\374ltigen Cg Programms}{section.3}
+\BOOKMARK [3][]{subsubsection.3.2.1}{3.2.1 Beispiel -- Template Cg Datei}{subsection.3.2}
+\BOOKMARK [2][]{subsection.3.3}{3.3 Definition der Befehle und Variablen}{section.3}
+\BOOKMARK [3][]{subsubsection.3.3.1}{3.3.1 Beispiel -- Zuweisung der Ausgabeparameter:}{subsection.3.3}
+\BOOKMARK [2][]{subsection.3.4}{3.4 Initialisierung und Fitnessbewertung}{section.3}
+\BOOKMARK [1][]{section.4}{4 Experimente}{}
+\BOOKMARK [2][]{subsection.4.1}{4.1 Evolution eines Beleuchtungs Vertex Shaders}{section.4}
+\BOOKMARK [3][]{subsubsection.4.1.1}{4.1.1 Experimente mit einer Fl\344che}{subsection.4.1}
+\BOOKMARK [3][]{subsubsection.4.1.2}{4.1.2 Evolutionen von Materialeigenschaften}{subsection.4.1}
+\BOOKMARK [2][]{subsection.4.2}{4.2 Evolution eines Glas Vertex Shaders}{section.4}
+\BOOKMARK [2][]{subsection.4.3}{4.3 Evolution eines Glas Pixel Shaders}{section.4}
+\BOOKMARK [2][]{subsection.4.4}{4.4 Willk\374rliche Evolution \374ber allen Parametern}{section.4}
+\BOOKMARK [1][]{section.5}{5 Fazit}{}
+\BOOKMARK [1][]{section.A}{A Shader--Evolver}{}
+\BOOKMARK [2][]{subsection.A.1}{A.1 Systemvoraussetzungen}{section.A}
+\BOOKMARK [2][]{subsection.A.2}{A.2 Konfigurationsdateien}{section.A}
+\BOOKMARK [3][]{subsubsection.A.2.1}{A.2.1 settings.cfg}{subsection.A.2}
+\BOOKMARK [3][]{subsubsection.A.2.2}{A.2.2 datatypes.xml}{subsection.A.2}
+\BOOKMARK [3][]{subsubsection.A.2.3}{A.2.3 parameters.xml}{subsection.A.2}
+\BOOKMARK [3][]{subsubsection.A.2.4}{A.2.4 operators.xml}{subsection.A.2}
+\BOOKMARK [3][]{subsubsection.A.2.5}{A.2.5 template.cg}{subsection.A.2}
+\BOOKMARK [2][]{subsection.A.3}{A.3 Programmoberfl\344che}{section.A}
+\BOOKMARK [3][]{subsubsection.A.3.1}{A.3.1 Befehlszeile \(1\)}{subsection.A.3}
+\BOOKMARK [3][]{subsubsection.A.3.2}{A.3.2 Enter--Schaltfl\344che \(2\)}{subsection.A.3}
+\BOOKMARK [3][]{subsubsection.A.3.3}{A.3.3 Speicherregister \(3\) und \(4\)}{subsection.A.3}
+\BOOKMARK [3][]{subsubsection.A.3.4}{A.3.4 Evolutions--Schaltfl\344che \(5\)}{subsection.A.3}
+\BOOKMARK [3][]{subsubsection.A.3.5}{A.3.5 Undo--Schaltfl\344che \(6\)}{subsection.A.3}
+\BOOKMARK [3][]{subsubsection.A.3.6}{A.3.6 Markiertes Individuum}{subsection.A.3}
+\BOOKMARK [3][]{subsubsection.A.3.7}{A.3.7 Fitness--Slider}{subsection.A.3}
+\BOOKMARK [2][]{subsection.A.4}{A.4 Komandozeilenparameter}{section.A}
+\BOOKMARK [2][]{subsection.A.5}{A.5 Tastaturbefehle}{section.A}
+\BOOKMARK [2][]{subsection.A.6}{A.6 Verzeichnisstruktur}{section.A}
+\BOOKMARK [1][]{section.B}{B Entwicklungsumgebung}{}
+\BOOKMARK [1][]{section*.15}{Literaturverzeichnis}{}

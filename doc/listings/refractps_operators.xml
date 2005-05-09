@@ -1,0 +1,10 @@
+<?xml version="1.0" standalone="yes"?>
+<operators>
+  <!--Mov, Add, Sub und Mul siehe Experiment Beleuchtungs Shader-->  
+  <operator>
+    <name>Lerp</name>
+    <syntax>
+      <command>%1 = lerp(%1, %2, %3);</command>
+    </syntax>
+  </operator>
+</operators>  

@@ -1,0 +1,27 @@
+struct appin {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 normal : NORMAL;
+  float4 texcoord0 : TEXCOORD0;
+};
+
+struct vertout {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 color1 : COLOR1;
+  float4 texcoord0 : TEXCOORD0;
+  float4 texcoord1 : TEXCOORD1;
+};
+
+vertout main( appin IN, uniform float4x4 modelViewProj,
+  uniform float4x4 modelViewInverse, uniform float animator ) { 
+  vertout OUT;
+  float4 v = IN.position; 
+  // die folgenden Marke wird der
+  // durch das Programmfragment ersetzt.
+  %GENERATED_SHADER%
+  OUT.position = mul(modelViewProj, v );
+  OUT.texcoord0 = IN.texcoord0;
+  OUT.texcoord1 = IN.texcoord0;
+  return OUT;
+}

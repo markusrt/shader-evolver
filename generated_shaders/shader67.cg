@@ -1,0 +1,52 @@
+struct appin {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 normal : NORMAL;
+  float4 texcoord0 : TEXCOORD0;
+};
+
+struct vertout {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 texcoord0 : TEXCOORD0;
+  float4 texcoord1 : TEXCOORD1;
+};
+
+fixed fast_fresnel( float3 I, float3 N, float3 fresnelValues ) {
+    fixed power = fresnelValues.x;
+    fixed scale = fresnelValues.y;
+    fixed bias = fresnelValues.z;
+
+    return bias + pow(1.0 - dot(I, N), power) * scale;
+}
+
+vertout main( appin IN, uniform float4x4 modelViewProj,
+  uniform float4x4 modelViewInverse, uniform float4x4 modelView, 
+  uniform float animator ) { 
+  vertout OUT;
+  float4 v = mul(modelViewProj, IN.position); 
+  //here goes the generared code don't remove the following tag!
+  float3 normalVec = normalize( mul( modelViewInverse, IN.normal ).xyz );
+  float3 eyeVec = float3( 0.0f, 0.0f, 1.0f );
+  float3 lightVec = normalize( float3( 0.0, 0.3, 0.5 ) );
+  float3 halfVec = normalize( lightVec + eyeVec );
+  float diffuse = dot( normalVec, lightVec );
+  float specular = dot( normalVec, halfVec );
+  float3 lighting = lit( diffuse, specular, 32 );
+  float3 eyeToVert = normalize(mul(modelView, IN.position).xyz);
+
+  halfVec = normalize( halfVec );
+  halfVec = reflect(lighting, normalVec);
+  lighting -= halfVec;
+  eyeVec -= specular;
+  lightVec -= lighting;
+  eyeToVert = normalize( eyeToVert );
+  OUT.color0.xyz = eyeVec;
+  OUT.texcoord0.xyz = eyeVec;
+  OUT.texcoord1.xyz = eyeVec;
+
+  OUT.position = v;
+  //OUT.texcoord0 = IN.texcoord0;
+  //OUT.texcoord1 = IN.texcoord0;
+  return OUT;
+}

@@ -1,0 +1,30 @@
+\begin{thebibliography}{1}
+
+\bibitem{opengl:red}
+Dave~Shreiner et~al.
+\newblock {\em The Official Guide to Learning OpenGL, version 1.4, Fourth
+  Edition}.
+\newblock Addison-Wesley Publishing Company, 2003.
+
+\bibitem{opengl:blue}
+Dave Shreiner.
+\newblock {\em OpenGL 1.4 Reference Manual, Fourth Edition}.
+\newblock Addison Wesley Professional, 2004.
+
+\bibitem{ea:ebner}
+Marc Ebner.
+\newblock Vorlesungsskript, {Evolutionäre} {Algorithmen}.
+\newblock 2001.
+
+\bibitem{nvidia:cg}
+Nvidia Corporation.
+\newblock {\em Cg Language Toolkit}.
+\newblock Nvidia Corporation, 2003.
+
+\bibitem{opengl:glut}
+Mark~J. Kilgard.
+\newblock {\em The OpenGL Utility Toolkit (GLUT) Programming Interface API
+  Version 3}.
+\newblock Silicon Graphics, Inc., 1996.
+
+\end{thebibliography}

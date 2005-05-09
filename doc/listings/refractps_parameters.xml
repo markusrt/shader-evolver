@@ -1,0 +1,24 @@
+<?xml version="1.0" standalone="yes"?>
+<parameters>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>refractColor.xyz</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>reflectColor.xyz</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>reflectRefract.xyz</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.color.xyz</variable>
+    <access>OUT</access>
+  </parameter>
+</parameters>

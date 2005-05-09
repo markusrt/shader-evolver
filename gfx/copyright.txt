@@ -1,0 +1,5 @@
+The skybox is called majestic by Mighty Pete* 
+(http://www.geocities.com/Paris/LeftBank/8119/) and Adrian Farnsworth 
+(mailto:zoon@derby-vi-service.demon.co.uk) 
+
+texture0 and texture1 are generated with the GIMP

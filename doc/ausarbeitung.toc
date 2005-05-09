@@ -1,0 +1,57 @@
+\contentsline {section}{\numberline {1}Einleitung}{5}{section.1}
+\contentsline {section}{\numberline {2}Grundlagen}{5}{section.2}
+\contentsline {subsection}{\numberline {2.1}Evolution\"are Algorithmen}{5}{subsection.2.1}
+\contentsline {subsubsection}{\numberline {2.1.1}Repr\"asentation von Individuen}{6}{subsubsection.2.1.1}
+\contentsline {subsubsection}{\numberline {2.1.2}Selektionsverfahren}{6}{subsubsection.2.1.2}
+\contentsline {paragraph}{Rang Selektion (RANK)}{6}{section*.5}
+\contentsline {paragraph}{Roulette--Rad Selektion (ROULETTE)}{6}{section*.6}
+\contentsline {paragraph}{Tournament Selektion (TOURNAMENT)}{6}{section*.7}
+\contentsline {paragraph}{Uniforme Selektion (UNIFORM)}{7}{section*.8}
+\contentsline {paragraph}{Stochastische Rest--Auswahl (SRS)}{7}{section*.9}
+\contentsline {paragraph}{Deterministische Auswahl (DS)}{7}{section*.10}
+\contentsline {subsubsection}{\numberline {2.1.3}Crossover und Mutation}{7}{subsubsection.2.1.3}
+\contentsline {subsection}{\numberline {2.2}Shader Programme}{7}{subsection.2.2}
+\contentsline {subsubsection}{\numberline {2.2.1}Vertex Shader}{7}{subsubsection.2.2.1}
+\contentsline {subsubsection}{\numberline {2.2.2}Pixel Shader}{8}{subsubsection.2.2.2}
+\contentsline {subsection}{\numberline {2.3}Shader--Hochsprache Cg}{8}{subsection.2.3}
+\contentsline {subsubsection}{\numberline {2.3.1}Beispiel -- Beleuchtungsshader}{10}{subsubsection.2.3.1}
+\contentsline {section}{\numberline {3}Evolution von Vertex-- und Pixel Shadern}{12}{section.3}
+\contentsline {subsection}{\numberline {3.1}Repr\"asentation eines Programms als Individuum}{12}{subsection.3.1}
+\contentsline {subsubsection}{\numberline {3.1.1}Integerfolgen werden zum Programm}{13}{subsubsection.3.1.1}
+\contentsline {subsubsection}{\numberline {3.1.2}Beispiel -- Erzeugung einer Befehlsfolge aus einem Individuum:}{13}{subsubsection.3.1.2}
+\contentsline {paragraph}{}{14}{section*.11}
+\contentsline {subsubsection}{\numberline {3.1.3}Wieviel Parameter braucht ein Befehl}{14}{subsubsection.3.1.3}
+\contentsline {subsection}{\numberline {3.2}Erzeugung eines g\"ultigen Cg Programms}{15}{subsection.3.2}
+\contentsline {subsubsection}{\numberline {3.2.1}Beispiel -- Template Cg Datei}{15}{subsubsection.3.2.1}
+\contentsline {subsection}{\numberline {3.3}Definition der Befehle und Variablen}{16}{subsection.3.3}
+\contentsline {subsubsection}{\numberline {3.3.1}Beispiel -- Zuweisung der Ausgabeparameter:}{16}{subsubsection.3.3.1}
+\contentsline {subsection}{\numberline {3.4}Initialisierung und Fitnessbewertung}{17}{subsection.3.4}
+\contentsline {section}{\numberline {4}Experimente}{18}{section.4}
+\contentsline {subsection}{\numberline {4.1}Evolution eines Beleuchtungs Vertex Shaders}{18}{subsection.4.1}
+\contentsline {subsubsection}{\numberline {4.1.1}Experimente mit einer Fl\"ache}{21}{subsubsection.4.1.1}
+\contentsline {subsubsection}{\numberline {4.1.2}Evolutionen von Materialeigenschaften}{22}{subsubsection.4.1.2}
+\contentsline {subsection}{\numberline {4.2}Evolution eines Glas Vertex Shaders}{24}{subsection.4.2}
+\contentsline {subsection}{\numberline {4.3}Evolution eines Glas Pixel Shaders}{27}{subsection.4.3}
+\contentsline {subsection}{\numberline {4.4}Willk\"urliche Evolution \"uber allen Parametern}{29}{subsection.4.4}
+\contentsline {section}{\numberline {5}Fazit}{32}{section.5}
+\contentsline {section}{\numberline {A}Shader--Evolver}{33}{section.A}
+\contentsline {subsection}{\numberline {A.1}Systemvoraussetzungen}{33}{subsection.A.1}
+\contentsline {subsection}{\numberline {A.2}Konfigurationsdateien}{34}{subsection.A.2}
+\contentsline {subsubsection}{\numberline {A.2.1}settings.cfg}{34}{subsubsection.A.2.1}
+\contentsline {subsubsection}{\numberline {A.2.2}datatypes.xml}{35}{subsubsection.A.2.2}
+\contentsline {subsubsection}{\numberline {A.2.3}parameters.xml}{35}{subsubsection.A.2.3}
+\contentsline {subsubsection}{\numberline {A.2.4}operators.xml}{37}{subsubsection.A.2.4}
+\contentsline {subsubsection}{\numberline {A.2.5}template.cg}{38}{subsubsection.A.2.5}
+\contentsline {subsection}{\numberline {A.3}Programmoberfl\"ache}{38}{subsection.A.3}
+\contentsline {subsubsection}{\numberline {A.3.1}Befehlszeile (1)}{39}{subsubsection.A.3.1}
+\contentsline {subsubsection}{\numberline {A.3.2}Enter--Schaltfl\"ache (2)}{40}{subsubsection.A.3.2}
+\contentsline {subsubsection}{\numberline {A.3.3}Speicherregister (3) und (4)}{40}{subsubsection.A.3.3}
+\contentsline {subsubsection}{\numberline {A.3.4}Evolutions--Schaltfl\"ache (5)}{40}{subsubsection.A.3.4}
+\contentsline {subsubsection}{\numberline {A.3.5}Undo--Schaltfl\"ache (6)}{40}{subsubsection.A.3.5}
+\contentsline {subsubsection}{\numberline {A.3.6}Markiertes Individuum (7)}{40}{subsubsection.A.3.6}
+\contentsline {subsubsection}{\numberline {A.3.7}Fitness--Slider (8)}{40}{subsubsection.A.3.7}
+\contentsline {subsection}{\numberline {A.4}Komandozeilenparameter}{40}{subsection.A.4}
+\contentsline {subsection}{\numberline {A.5}Tastaturbefehle}{41}{subsection.A.5}
+\contentsline {subsection}{\numberline {A.6}Verzeichnisstruktur}{41}{subsection.A.6}
+\contentsline {section}{\numberline {B}Entwicklungsumgebung}{42}{section.B}
+\contentsline {section}{Literaturverzeichnis}{43}{section*.16}

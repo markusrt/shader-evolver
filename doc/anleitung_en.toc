@@ -1,0 +1,22 @@
+\contentsline {section}{\numberline {1}Shader--Evolver}{3}{section.1}
+\contentsline {subsection}{\numberline {1.1}Installation}{3}{subsection.1.1}
+\contentsline {subsection}{\numberline {1.2}System requirements}{3}{subsection.1.2}
+\contentsline {subsection}{\numberline {1.3}Configuration files}{3}{subsection.1.3}
+\contentsline {subsubsection}{\numberline {1.3.1}settings.cfg}{4}{subsubsection.1.3.1}
+\contentsline {subsubsection}{\numberline {1.3.2}datatypes.xml}{5}{subsubsection.1.3.2}
+\contentsline {subsubsection}{\numberline {1.3.3}parameters.xml}{5}{subsubsection.1.3.3}
+\contentsline {subsubsection}{\numberline {1.3.4}operators.xml}{6}{subsubsection.1.3.4}
+\contentsline {subsubsection}{\numberline {1.3.5}template.cg}{7}{subsubsection.1.3.5}
+\contentsline {subsection}{\numberline {1.4}User interface}{8}{subsection.1.4}
+\contentsline {subsubsection}{\numberline {1.4.1}Command line (1)}{8}{subsubsection.1.4.1}
+\contentsline {subsubsection}{\numberline {1.4.2}Enter button (2)}{9}{subsubsection.1.4.2}
+\contentsline {subsubsection}{\numberline {1.4.3}Storage registers (3) und (4)}{9}{subsubsection.1.4.3}
+\contentsline {subsubsection}{\numberline {1.4.4}Evolve button (5)}{9}{subsubsection.1.4.4}
+\contentsline {subsubsection}{\numberline {1.4.5}Undo button (6)}{9}{subsubsection.1.4.5}
+\contentsline {subsubsection}{\numberline {1.4.6}Selected individual (7)}{10}{subsubsection.1.4.6}
+\contentsline {subsubsection}{\numberline {1.4.7}Fitness slider (8)}{10}{subsubsection.1.4.7}
+\contentsline {subsection}{\numberline {1.5}Command line options}{10}{subsection.1.5}
+\contentsline {subsection}{\numberline {1.6}Hot keys}{10}{subsection.1.6}
+\contentsline {subsection}{\numberline {1.7}Directory structure}{10}{subsection.1.7}
+\contentsline {section}{\numberline {2}Development environment}{11}{section.2}
+\contentsline {section}{\numberline {3}Credits}{12}{section.3}

@@ -1,0 +1,35 @@
+<?xml version="1.0" standalone="yes"?>
+<parameters>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>v.xyz</variable>
+  </parameter>
+  <parameter>
+    <init>normalize( mul( modelViewInverse, IN.normal ).xyz );
+      </init>
+    <type>float3</type>
+    <variable>normalVec</variable>
+  </parameter>
+  <parameter>
+    <init>dot( normalVec, halfVec );</init>
+    <type>float</type>
+    <variable>specular</variable>
+  </parameter>
+  <parameter>
+    <init>lit( diffuse, specular, 32 );</init>
+    <type>float3</type>
+    <variable>lighting</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float</type>
+    <variable>animator</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.color0.xyz</variable>
+    <access>out</access>
+  </parameter>
+</parameters>

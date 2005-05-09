@@ -1,0 +1,370 @@
+\documentclass[12pt,german,a4paper,titlepage]{scrartcl}
+\usepackage{times,ngerman,listings,color,psfig,verbatim}
+\lstset{basicstyle=\small}
+\lstset{tabsize=2,backgroundcolor=\color{sourcebg}}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[latin1]{inputenc}
+\usepackage[
+bookmarks,
+bookmarksopen=true,
+bookmarksnumbered=true,
+colorlinks=false
+]{hyperref}
+
+%MAKROS%
+\newcommand{\bn}[1]{\framebox(25.0,20.0)[c] {#1}}
+\newcommand{\see}[1]{(siehe Kapitel \ref{#1}, Seite \pageref{#1})}
+
+\definecolor{sourcebg}{gray}{.80}
+
+\begin{document}
+\title{Shader--Evolver\\[2mm]}
+\author{Markus Reinhardt}
+\subject{Manual}
+\date{\today}
+\maketitle
+\tableofcontents
+\pagebreak
+  \section{Shader--Evolver}
+
+  \subsection{Systemvoraussetzungen}
+
+  \subsubsection*{Minimales System:}
+  
+  \begin{itemize}
+    \item Prozessor der Intel Pentium/Celeron--Pro\-dukt\-fa\-mi\-lie, der AMD 
+      Athlon/Duron--Pro\-dukt\-fa\-mi\-lie oder kompatible mit 1200 MHz
+    \item 128 MB Arbeitsspeicher
+    \item Grafikkarte, welche die OpenGL Extension
+      GL\_ARB\_VERTEX\_PROGRAM\footnote{
+      \url{
+      http://oss.sgi.com/projects/ogl-sample/registry/ARB/vertex\_program.txt}}
+      \\und GL\_NV\_register\_combiners\footnote{
+      \url{
+      http://oss.sgi.com/projects/ogl-sample/registry/NV/
+      register\_combiners.txt}} 
+      (Üblicherweise Geforce 4x aufwärts) unterstützt
+  \end{itemize}
+
+  \subsubsection*{Empfohlenes System:}
+  
+  \begin{itemize}
+    \item Prozessor Intel Pentium/Celeron--Pro\-dukt\-fa\-mi\-lie, der AMD 
+      Athlon/Duron--Pro\-dukt\-fa\-mi\-lie oder kompatible mit 2400 MHz
+    \item 256 MB Arbeitsspeicher
+    \item Grafikkarte, welche die OpenGL Extension
+      GL\_ARB\_VERTEX\_PROGRAM\footnote{
+      \url{
+      http://oss.sgi.com/projects/ogl-sample/registry/ARB/vertex\_program.txt}}
+      \\und GL\_ARB\_FRAGMENT\_PROGRAM\footnote{
+      \url{
+      http://oss.sgi.com/projects/ogl-sample/registry/ARB/fragment\_program.txt}} 
+      (Üblicherweise Geforce FX und Radeon 9500 aufwärts) unterstützt
+  \end{itemize}
+
+  \subsection{Konfigurationsdateien}
+  \label{pos:konfigurationsdateien}
+  Die Anwendung ist so programmiert, dass der Benutzer so viel Freiheiten wie
+  möglich bei der Gestaltung seiner Experimente hat. Zu diesem Zweck gibt es
+  eine Reihe von Konfigurationsdateien, welche an die jeweiligen Bedürfnisse
+  angepasst werden können. Da es sich bei dem Shader--Evolver jedoch eher um
+  ein Werkzeug als um ein fertiges Produkt handelt, ist zu beachten, dass eine
+  falsche Verwendung dieser Dateien zu unvorhersehbarem Programmverhalten
+  führen kann. 
+
+  \subsubsection{settings.cfg}
+  \label{pos:settings}
+  Diese Datei enthält Schlüssel/Wert Paare, welche zum Teil bereits in GALib
+  definiert sind. Manche Werte werden jedoch für den ganz normalen
+  Programmablauf benötigt.
+  
+  \begin{itemize}
+    \item population\_size\\
+      Gibt die Größe der Population an. Diese Zahl muss in einem Bereich von
+      1-200 liegen. Es ist jedoch zu beachten, dass bei einer großen Population
+      der Speicher-- und Rechenbedarf der Anwendung sehr groß und die
+      Darstellung einzelner Individuen sehr klein wird.
+    \item genome\_size\\
+      Hier wird festgelegt, aus wie viel Integerwerten ein Individuum besteht.
+      Längere Individuen liefern im Allgemeinen eine größere Varianz der
+      Population. Wenn die generierten Shader allerdings zu lang werden, kann es
+      sein das sie nicht ausgeführt werden können.
+    \item mutation\_probability\\
+      Legt die Wahrscheinlichkeit fest, mit welcher an einem Gen eine Mutation
+      auftritt. Bei der Verwendung von negativen Zahlen wird diese
+      Wahrscheinlichkeit folgendermaßen berechnet:
+      $$p_{mut}=\frac{{|mutation\_probability|}}{genome\_size}$$ In diesem Fall
+      werden pro Individuum $|mutation\_probability|$ Gene mutiert.
+    \item crossover\_probability\\
+      Dies ist die Wahrscheinlichkeit, mit der es zu einem Crossover kommt.
+    \item selection\_method\\
+      Für diesen Schlüssel gibt es sechs mögliche Werte:
+      
+      \begin{itemize}
+        \item RANK
+        \item ROULETTEWHEEL
+        \item TOURNAMENT
+        \item UNIFORM
+        \item SRS
+        \item DS
+      \end{itemize}
+    
+    \item vertex\_shader\\
+      Falls diese Variable den Wert {\scshape[EVOLVE]} hat bedeutet dies, dass
+      Vertex Shader evolviert werden sollen. Anderenfalls muss hier eine gültige
+      Vertex Shader Quelldatei angegeben werden, die dargestellt werden soll.
+    \item pixel\_shader\\
+      Falls diese Variable den Wert {\scshape[EVOLVE]} hat bedeutet dies, dass
+      Pixel Shader evolviert werden sollen. Anderenfalls muss hier eine gültige
+      Pixel Shader Quelldatei angegeben werden, die dargestellt werden soll.
+    \item {\bfseries Wichtig}\\
+      Nur eine der beiden Variablen vertex\_shader und pixel\_shader darf den Wert 
+      {\scshape[EVOLVE]} haben.   
+
+    \item vertex\_shader\_config\_dir\\
+      Dies ist das Verzeichnis, in dem die Dateien datatypes.xml,
+      parameters.xml, operators.xml und template.cg für die Evolution von
+      Vertex Shadern liegen.
+    \item pixel\_shader\_config\_dir\\
+      Dies ist das Verzeichnis, in dem die Dateien datatypes.xml,
+      parameters.xml, operators.xml und template.cg für die Evolution von Pixel
+      Shadern liegen.
+  \end{itemize}
+
+  \subsubsection{datatypes.xml}
+  \label{pos:config}
+  Diese Konfigurationsdatei existiert, um zu vermeiden das in den folgenden
+  Dateien undefinierte Datentypen verwendet werden. Nur Werte die zwischen den
+  \verb!<type>! Elementen stehen werden in operators.xml und parameters.xml als
+  Datentypen akzeptiert. Der Datentyp \verb!<type>OPEN</type>! hat eine
+  besondere Bedeutung auf die später näher eingegangen wird
+  \see{pos:operators}.
+  \lstinputlisting[caption=datatypes.xml]{./listings/datatypes.xml}
+
+  \subsubsection{parameters.xml}
+  Mit dieser Konfigurationsdatei wird die Parametermenge definiert (\verb!<parameter>!). 
+  Das Schema ist intuitiv. 
+
+  Jeder Parameter hat einen Variablennamen (\verb!<variable>!), einen Typ
+  (\verb!<type>!, muss in datatypes.xml definiert sein) und einen Initialwert
+  (\verb!<init>!). Dies ist der Wert, welchen der Parameter bei der
+  Initialisierung im Cg Programm zugewiesen bekommt. Wenn eine Initialisierung
+  nicht notwendig ist, weil die Variable z.B. bereits im Template definiert
+  wurde, muss \verb!<init>NONE</init>! angegeben werden. 
+
+  Ein zusätzliches Feld, welches optional für einem Parameter definiert werden
+  kann, ist \verb!<access>!.  \verb!<access>OUT</access>! wird zur
+  Kennzeichnung von Ausgabeparameter verwendet. 
+  \lstinputlisting[caption=parameters.xml]{./listings/parameters.xml}
+
+  \subsubsection{operators.xml}
+  \label{pos:operators}
+  Die Menge der Befehle ist in dieser XML--Datei
+  gepeichert. Ein einzelner Befehl (\verb!<operator>!) besteht aus einem Namen
+  (\verb!<name>!) und genau einem Syntax--Block (\verb!<syntax>!) der einem
+  Command--Block (\verb!<command>!) und nichts weiter enthält. Dies ist dann
+  der default--Syntax. 
+
+  Im Listing \ref{lst:operators} hat z.B. der Operator \verb!Mov! den
+  default--Syntax \verb!%1 = %2!. Dies ist intuitiv so zu verstehen, dass der
+  Wert des zweiten Parameters (\verb!%2!) dem ersten Parameter (\verb!%1!)
+  zugewiesen wird. 
+
+  Für diesen Operator ist noch ein weiterer Syntax definiert. Dieser enthält zu
+  dem Command--Block für jeden Parameter, den der Befehl benötigt eine
+  Typangabe (\verb!<type>!). Im Beispiel des Operators Mov ist das so zu
+  verstehen:
+
+  Wenn der erste Parameter vom Typ \verb!float! ist und der zweite vom Typ
+  \verb!float3!, dann wird nicht der default--Syntax verwendet, sondern
+  \verb!%1 = %2.x!. Es wird die x--Komponente des dreidimensionalen Vektors auf
+  die Fließkommavariable zugewiesen. Durch den zweiten angegebenen Syntax soll
+  vermieden werden, dass es zu einem "Type Mismatch" kommt. 
+
+  Der dritte Syntax diese Operators zeigt genau den umgekehrten Fall. Einem
+  Vektor wird der Wert einer eindimensionalen Variablen zugewiesen. Hier ist
+  auch zu sehen, dass die Platzhalter für die Parameter doppelt vorkommen
+  können. Für jede \verb!%2! wird die jeweilige Variable eingesetzt.  Bei den
+  Syntaxdefinitionen kommt auch der Type \verb!OPEN! ins Spiel. 
+
+  Kann eine Variable von einem beliebigen Datentyp sein, muss
+  \verb!<type>OPEN</type>!  angegeben werden. So kann z.B. mit einer einzigen
+  Syntaxangabe die Zuweisung eines beliebigen Typs auf einen \verb!float!--Wert
+  geregelt werden. 
+  \lstinputlisting[caption=operators.xml,label=lst:operators]
+    {./listings/operators.xml}
+
+  \subsubsection{template.cg}
+  Diese Datei ist das Gerüst des zu erzeugenden Shaders. Hier ist nur wichtig, dass der Tag
+  \verb!%GENERATED_SHADER%! enthalten ist an dessen Stelle später erzeugte
+  Vertex oder Pixel Shader Code stehen soll. Es wird immer die erste
+  vorkommende Marke ersetzt. 
+  \lstinputlisting[caption=template.cg]{./listings/template.cg}
+  
+  \subsection{Programmoberfläche}
+  In Abbildung \ref{fig:screen2} ist ein Screenshot der Programoberfläche zu
+  sehen. Im Folgenden werden die einzelnen Funktionen beschrieben. Den meisten
+  Platz nehmen die angezeigten Shader ein. Diese sind immer so dimensioniert
+  und verteilt, dass alle zu sehen sind. Auch hier sei noch einmal darauf
+  hingeweisen, dass es sich bei diesem Programm um ein Werkzeug handelt,
+  welches nicht zu 100\% auf Usability getrimmt ist.
+  
+  \begin{figure} 
+    \centerline{
+    \psfig{figure=./gfx/screenshot2.ps,width=30em}}
+    \caption{Screenshot der Benutzeroberfläche}
+    \label{fig:screen2}
+  \end{figure}
+  
+  \subsubsection{Befehlszeile (1)}
+  Hier können Befehle eingegeben werden, die betimmte Aktionen steuern. Aktuell
+  gibt es deren vier.
+  
+  \begin{itemize}
+    \item Abspeichern von Populationen:\\
+      Mit dem Befehl \verb!:w <Dateiname>! kann eine Population, also alle 
+      gerade sichtbaren Individuen, abgespeichert werden.
+    \item Laden von Populationen:\\
+      Mit dem Befehl \verb!:e <Dateiname>! kann eine gespeicherte 
+      Population wieder geladen werden. Die aktuelle Population wird 
+      unwiederrufbar verworfen.
+    \item Abspeichern von Individuen:\\
+      Mit dem Befehl \verb!:ws <Dateiname>}! wird das aktuell markierte
+      Individuum \see{pos:screenmarkiert} unter dem angegebenen Namen
+      gespeichert.
+    \item Laden von Individuen:\\
+      Mit dem Befehl \verb!:w <Dateiname>! kann eine gespeichertes 
+      Individuum wieder geladen werden. Das aktuell markierte Individuum wird 
+      unwiederrufbar verworfen.
+  \end{itemize}
+
+  \subsubsection{Enter--Schaltfläche (2)}
+  Dient zum übermitteln des bei (1) eingegebenen Befehls. Alternativ ist dies
+  auch mit der Taste ENTER möglich.
+
+  \subsubsection{Speicherregister (3) und (4)}
+  Es gibt zwei Individuen--Schnellspeicherregister. M1 speichert das markierte
+  Individuum. Mit R1 wird der Selektierte Shader durch den gespeicherten
+  ersetzt. M2 und R2 bieten die selbe Funktion.
+
+  \subsubsection{Evolutions--Schaltfläche (5)}
+  Ein Mausklick auf diesen Knopf führt einen Evolutionsschritt durch. Sollte
+  bei keinem Individuum ein Fitnesswert eingestellt sein, ist dies nicht
+  möglich. Alternativ kann auch die Taste 'E' betätigt werden.
+
+  \subsubsection{Undo--Schaltfläche (6)}
+  Die Undo--Funktion bezieht sich nur auf die Evolution. D.h. hiermit ist es
+  möglich alle bisherigen Evolutionsschritte rückgängig zu machen und wieder
+  zur Initialpopulation zurückzukehren.
+
+  \subsubsection{Markiertes Individuum (7)}
+  \label{pos:screenmarkiert}
+  Ein roter Rahmen kennzeichnet den zuletzt angeklickten Shader. Auf diesen
+  wirken die Lade-- und Speicheroperationen.
+
+  \subsubsection{Fitness--Slider (8)}
+  Mit diesem Schieberegeler kann die Fitness eines Individuum auf einer Skala
+  von 0--100 eingestellt werden. Um genaue Justierungen zu ermöglichen wird der
+  eingestellte Wert auch angezeigt. 
+  
+  \subsection{Komandozeilenparameter}
+  Da der Shader--Evolver fast ausschließlich über die Konfigurationsdatei
+  gesteuert wird, gibt es nur zwei Komandozeilenparameter. 
+  \begin{itemize}
+    \item -v: Anzeigen von Laufzeitinfos auf der Konsole
+    \item -v2: Anzeigen von mehr Laufzeitinfos auf der Konsole
+  \end{itemize}
+  
+  \subsection{Tastaturbefehle}
+  Folgende Tastaturbefehle sind möglich.
+  
+  \begin{itemize}
+    \item W: Umschalten vom Vollbildmodus in den Fenstermodus
+    \item F: Umschalten vom Fenstermodus in den Vollbildmodus
+    \item S: Verwendung von Shadern an/ausschalten
+    \item B: Skybox an/ausschalten
+    \item O: Durchschalten des gerade sichtbaren Objektes (Fläche, Kugel, Hase)
+    \item C: Umschalten zwischen den beiden Interpretationsmethoden der für
+      einen Befehl benötigten Parameter.
+  \end{itemize}
+  
+  \subsection{Verzeichnisstruktur}
+  Im Folgenden ist die Verzeichnisstruktur des Shader--Evolvers kurz erläutert.
+  \begin{itemize}
+    \item \textbf{bin} -- Hier sind die auführbaren Dateien für Windows und
+      Linux abgelegt.  Zudem befinden sich in diesem Verzeichnis die nötigen
+      Laufzeitbibliotheken.
+    \item \textbf{config} -- Enthält die Hauptkonfigurationsgatei settings.cfg
+      und zusätzlich Verzeichnisse für die jeweils verschiedenen Vertex-- und
+      Pixel Shader Konfigurationen.
+      \begin{itemize}
+        \item \textbf{pixShader} -- Standard Pixel Shader, der nur den
+          Farbwert festlegt.
+        \item \textbf{pixShader\_texture} -- Bei der Verwendung diese Pixel     
+          Shaders findet eine Texturierung der Objekte statt. 
+        \item \textbf{pixShader\_refract} -- Pixel Shader, der in Kombination
+          mit vertShader\_refract verwendet werden sollte. Stellt
+          Lichtbrechungen in Glaskörpern dar.
+        \item \textbf{vertShader} -- Standard Vertex Shader. Führt ModelView
+          Transformation aus und gibt Texturkoordinaten und Farbwerte an den
+          Pixel Shader weiter.
+        \item \textbf{vertShader\_lighting} -- Vertex Shader, welcher
+          Lichtberechnungen ausführt.
+        \item \textbf{vertShader\_refract} -- Vertex Shader zur Darstellung des
+          Relexions-- und Refraktionsmodells von Glaskörpern.
+      \end{itemize}
+    \item \textbf{doc} -- Enthält die mit doxigen erzeugte Dokumentation
+    \item \textbf{generated\_shaders} -- Hier werden die zur Laufzeit erzeugten
+      Shader temporär abgelegt. Die Dateinamen sind shader0.cg - shaderXX.cg,
+      wobei XX die Anzahl der gerade angezeigten Shader ist. Bei jedem
+      Programmstart werden die alten Dateien überschrieben.
+    \item \textbf{gfx} -- Enthält die im verwendeten Texturen.
+    \item \textbf{include} -- In diesem Verzeichnis sind die Include Dateien
+      enthalten.
+    \item \textbf{lib} -- Hier befinden sich die zum Komplilieren nötigen
+      Bibliotheken.  Sowohl für Windows, als auch für Linux. Diese werden nur
+      dann benötigt, wenn sie auf dem jeweiligen System noch nicht installiert
+      sind. Um bei der Kompilation andere Libraries verwenden zu können, muss
+      die makefile angepasst werden.
+    \item \textbf{obj} -- Enthält den kompilierten Objektcode
+    \item \textbf{save} -- In diesem Verzeichnis werden die vom Benutzer
+      gespeicherten Individuen und Populationen abgelegt.
+      \begin{itemize}
+        \item \textbf{populations} -- Populationen als .pop--Datei. Das
+          Unterverzeichnis \textbf{runtime} enthält den für die Undo--Funktion
+          nötigen Populationsverlauf.
+        \item \textbf{shaders} -- Die gesicherten Shader. Jeweils als
+          .ind--Datei, welche die Zahlenfolge enthält und als .cg--Datei, die
+          den eigentlichen Shader Quellcode beinhaltet und sich beispielsweise
+          direkt in Anwendungen integrieren lässt. Das Unterverzeichnis 
+          \textbf{runtime} enthält die Shader, welche in den Speicherregistern
+          abgelegt sind.
+      \end{itemize}
+    \item \textbf{source} -- Enthält die Quelldateien und die Linux makefile.
+  \end{itemize}
+  \section{Entwicklungsumgebung}
+  Um den Quellcode zu kompilieren sollte unter Windows die Projektdatei von
+  Dev-C++ verwendet werden. Bei Linux genügt es die make im Verzeichnis
+  \textbf{source} auszuführen. 
+  \subsubsection*{Compiler:}
+  gcc\footnote{\url{http://gcc.gnu.org/}} unter Linux bzw. Windows. 
+
+  \subsubsection*{IDE--Software:}
+  Dev--C++\footnote{\url{http://www.bloodshed.net/dev/}} unter Windows, make
+  unter Linux.
+
+  \subsubsection*{Zusatzmodule:}
+ 
+  \begin{itemize}
+    \item OpenGL-- und GLUT--Bibliotheken für den jeweiligen
+      Compiler.
+    \item CenterPoint - XML\footnote{\url{http://www.cpointc.com/XML/}}
+      zum einlesen der Befehls-- und Parameterbeschreibungen
+    \item GAlib\footnote{\url{http://lancet.mit.edu/ga/}} zur Evolution
+    \item Cg--Bibliotheken
+      \footnote{\url{http://developer.nvidia.com/object/cg\_toolkit.html}} für
+      den jeweiligen Compiler.
+  \end{itemize}
+
+\end{document}

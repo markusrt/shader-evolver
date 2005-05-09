@@ -1,0 +1,25 @@
+<?xml version="1.0" standalone="yes"?>
+<operators>
+  <operator>
+    <name>Mov</name>
+    <syntax>
+      <command>%1 = %2;</command>
+    </syntax>
+    <syntax>
+      <command>%1 = %2.x;</command>
+      <type>float</type>
+      <type>float3</type>
+    </syntax>
+    <syntax>
+      <command>%1 = ( %2, %2, %2 );</command>
+      <type>float3</type>
+      <type>float</type>
+    </syntax>    
+  </operator>
+  <operator>
+    <name>Add</name>
+    <syntax>
+      <command>%1 = %1 + %2;</command>
+    </syntax>
+  </operator>
+</operators>

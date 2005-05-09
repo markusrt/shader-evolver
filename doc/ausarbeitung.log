@@ -1,0 +1,467 @@
+This is e-TeX, Version 3.141592-2.1 (MiKTeX 2.4) (preloaded format=latex 2004.7.20)  9 AUG 2004 11:46
+entering extended mode
+**ausarbeitung.tex
+(ausarbeitung.tex
+LaTeX2e <2003/12/01>
+Babel <v3.8a> and hyphenation patterns for english, french, german, ngerman, du
+mylang, nohyphenation, loaded.
+(E:\texmf\tex\latex\koma-script\scrartcl.cls
+Document Class: scrartcl 2004/01/07 v2.9p LaTeX2e KOMA document class
+(E:\texmf\tex\latex\koma-script\scrlfile.sty
+Package: scrlfile 2004/01/07 v2.9p LaTeX2e KOMA package
+
+Package scrlfile, 2004/01/07 v2.9p LaTeX2e KOMA package
+                  Copyright (C) Markus Kohm
+
+) (E:\texmf\tex\latex\base\size12.clo
+File: size12.clo 2004/02/16 v1.4f Standard LaTeX file (size option)
+)
+(E:\texmf\tex\latex\koma-script\typearea.sty
+Package: typearea 2004/01/07 v2.9p LaTeX2e KOMA package
+
+Package typearea, 2004/01/07 v2.9p LaTeX2e KOMA package
+                  Copyright (C) Frank Neukam, 1992-1994
+                  Copyright (C) Markus Kohm, 1994-2002
+
+\ta@bcor=\skip41
+\ta@div=\count79
+\ta@hblk=\skip42
+\ta@vblk=\skip43
+\ta@temp=\skip44
+Package typearea Info: These are the values describing the layout:
+(typearea)             DIV  = 12
+(typearea)             BCOR = 0.0pt
+(typearea)             \paperwidth      = 597.50793pt
+(typearea)              \textwidth      = 448.13095pt
+(typearea)              DIV-departure   = -6/100
+(typearea)              \evensidemargin = 2.4185pt
+(typearea)              \oddsidemargin  = 2.4185pt
+(typearea)             \paperheight     = 845.04694pt
+(typearea)              \textheight     = 635.5pt
+(typearea)              \topmargin      = -41.72441pt
+(typearea)              \headheight     = 18.125pt
+(typearea)              \headsep        = 21.75pt
+(typearea)              \topskip        = 12.0pt
+(typearea)              \footskip       = 50.75pt
+(typearea)              \baselineskip   = 14.5pt
+(typearea)              on input line 625.
+)
+\c@part=\count80
+\c@section=\count81
+\c@subsection=\count82
+\c@subsubsection=\count83
+\c@paragraph=\count84
+\c@subparagraph=\count85
+\c@figure=\count86
+\c@table=\count87
+\abovecaptionskip=\skip45
+\belowcaptionskip=\skip46
+\c@pti@nb@sid@b@x=\box26
+\bibindent=\dimen102
+) (E:\texmf\tex\latex\psnfss\times.sty
+Package: times 2004/01/26 PSNFSS-v9.1b (SPQR) 
+) (E:\texmf\tex\latex\german\ngerman.sty v2.5e 1998-07-08
+Package: ngerman 1998/07/08 v2.5e Support for writing german texts (br)
+\grmnU@D=\dimen103
+ngerman -- \language number for naustrian undefined, default 3 used.
+) (E:\texmf\tex\latex\listings\listings.sty
+Package: listings 2004/02/13 1.2 (Carsten Heinz)
+
+(E:\texmf\tex\latex\graphics\keyval.sty
+Package: keyval 1999/03/16 v1.13 key=value parser (DPC)
+\KV@toks@=\toks14
+)
+\lst@mode=\count88
+\lst@gtempboxa=\box27
+\lst@token=\toks15
+\lst@length=\count89
+\lst@currlwidth=\dimen104
+\lst@column=\count90
+\lst@pos=\count91
+\lst@lostspace=\dimen105
+\lst@width=\dimen106
+\lst@newlines=\count92
+\lst@lineno=\count93
+\c@lstlisting=\count94
+\lst@maxwidth=\dimen107
+
+(E:\texmf\tex\latex\listings\lstpatch.sty
+File: lstpatch.sty 2004/02/18 1.2b (Carsten Heinz)
+)
+(E:\texmf\tex\latex\listings\lstmisc.sty
+File: lstmisc.sty 2004/02/13 1.2 (Carsten Heinz)
+\c@lstnumber=\count95
+\lst@skipnumbers=\count96
+\lst@framebox=\box28
+)
+(E:\texmf\tex\latex\listings\listings.cfg
+File: listings.cfg 2004/02/13 1.2 listings configuration
+))
+(E:\texmf\tex\generic\psfig\psfig.sty
+\@unused=\write3
+\ps@stream=\read1
+\p@intvaluex=\dimen108
+\p@intvaluey=\dimen109
+
+psfig/tex 1.10-dvips
+) (E:\texmf\tex\latex\tools\verbatim.sty
+Package: verbatim 2003/08/22 v1.5q LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks16
+\verbatim@line=\toks17
+\verbatim@in@stream=\read2
+)
+(E:\texmf\tex\latex\graphics\color.sty
+Package: color 1999/02/16 v1.0i Standard LaTeX Color (DPC)
+ (E:\texmf\tex\latex\00miktex\color.cfg
+File: color.cfg 2003/03/08 v1.0 MiKTeX 'color' configuration
+)
+Package color Info: Driver file: dvips.def on input line 125.
+
+(E:\texmf\tex\latex\graphics\dvips.def
+File: dvips.def 1999/02/16 v3.0i Driver-dependant file (DPC,SPQR)
+)
+(E:\texmf\tex\latex\graphics\dvipsnam.def
+File: dvipsnam.def 1999/02/16 v3.0i Driver-dependant file (DPC,SPQR)
+))
+(E:\texmf\tex\generic\babel\babel.sty
+Package: babel 2004/02/19 v3.8a The Babel package
+ (E:\texmf\tex\generic\babel\germanb.ldf
+Language: germanb 2004/02/19 v2.6k German support from the babel system
+
+(E:\texmf\tex\generic\babel\babel.def
+File: babel.def 2004/02/19 v3.8a Babel common definitions
+\babel@savecnt=\count97
+LaTeX Info: Redefining \glq on input line 618.
+LaTeX Info: Redefining \glqq on input line 627.
+LaTeX Info: Redefining \flq on input line 636.
+LaTeX Info: Redefining \frq on input line 638.
+LaTeX Info: Redefining \flqq on input line 640.
+LaTeX Info: Redefining \frqq on input line 642.
+\U@D=\dimen110
+)
+\l@austrian = a dialect from \language\l@german 
+Package babel Info: Making " an active character on input line 91.
+)
+(E:\texmf\tex\generic\babel\ngermanb.ldf
+Language: ngermanb 2004/02/20 v2.6m new German support from the babel system
+)) (E:\texmf\tex\latex\base\fontenc.sty
+Package: fontenc 2004/02/22 v1.99f Standard LaTeX package
+(E:\texmf\tex\latex\base\t1enc.def
+File: t1enc.def 2004/02/22 v1.99f Standard LaTeX file
+LaTeX Font Info:    Redeclaring font encoding T1 on input line 43.
+)) (E:\texmf\tex\latex\base\inputenc.sty
+Package: inputenc 2004/02/05 v1.0d Input encoding file
+
+(E:\texmf\tex\latex\base\latin1.def
+File: latin1.def 2004/02/05 v1.0d Input encoding file
+)) (E:\texmf\tex\latex\hyperref\hyperref.sty
+Package: hyperref 2003/11/30 v6.74m Hypertext links for LaTeX
+\@linkdim=\dimen111
+\Hy@linkcounter=\count98
+\Hy@pagecounter=\count99
+(E:\texmf\tex\latex\hyperref\pd1enc.def
+File: pd1enc.def 2003/11/30 v6.74m Hyperref: PDFDocEncoding definition (HO)
+)
+(E:\texmf\tex\latex\00miktex\hyperref.cfg
+File: hyperref.cfg 2003/03/08 v1.0 MiKTeX 'hyperref' configuration
+)
+Package hyperref Info: Option `bookmarks' set `true' on input line 1830.
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 1830.
+Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 1830
+.
+Package hyperref Info: Option `colorlinks' set `false' on input line 1830.
+Package hyperref Info: Hyper figures OFF on input line 1880.
+Package hyperref Info: Link nesting OFF on input line 1885.
+Package hyperref Info: Hyper index ON on input line 1888.
+Package hyperref Info: Plain pages ON on input line 1893.
+Package hyperref Info: Backreferencing OFF on input line 1900.
+
+Implicit mode ON; LaTeX internals redefined
+Package hyperref Info: Bookmarks ON on input line 2004.
+(E:\texmf\tex\latex\ltxmisc\url.sty
+\Urlmuskip=\muskip10
+Package: url 2003/11/24  ver 3.0  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 2143.
+\Fld@menulength=\count100
+\Field@Width=\dimen112
+\Fld@charsize=\dimen113
+\Choice@toks=\toks18
+\Field@toks=\toks19
+Package hyperref Info: Hyper figures OFF on input line 2618.
+Package hyperref Info: Link nesting OFF on input line 2623.
+Package hyperref Info: Hyper index ON on input line 2626.
+Package hyperref Info: backreferencing OFF on input line 2633.
+Package hyperref Info: Link coloring OFF on input line 2638.
+\c@Item=\count101
+\c@Hfootnote=\count102
+)
+*hyperref using default driver hypertex*
+(E:\texmf\tex\latex\hyperref\hypertex.def
+File: hypertex.def 2003/11/30 v6.74m Hyperref driver for HyperTeX specials
+) (ausarbeitung.aux)
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Try loading font information for T1+ptm on input line 22.
+
+(E:\texmf\tex\latex\psnfss\t1ptm.fd
+File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
+)
+Package hyperref Info: Link coloring OFF on input line 22.
+ (E:\texmf\tex\latex\hyperref\nameref.sty
+Package: nameref 2003/12/03 v2.21 Cross-referencing by name of section
+\c@section@level=\count103
+)
+LaTeX Info: Redefining \ref on input line 22.
+LaTeX Info: Redefining \pageref on input line 22.
+LaTeX Font Info:    Try loading font information for T1+phv on input line 32.
+
+(E:\texmf\tex\latex\psnfss\t1phv.fd
+File: t1phv.fd 2001/06/04 scalable font definitions for T1/phv.
+)
+LaTeX Font Info:    Font shape `T1/phv/bx/n' in size <12> not available
+(Font)              Font shape `T1/phv/b/n' tried instead on input line 32.
+LaTeX Font Info:    Font shape `T1/phv/bx/n' in size <24.88> not available
+(Font)              Font shape `T1/phv/b/n' tried instead on input line 32.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <17.28> on input line 32.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 32.
+ [1
+
+]
+LaTeX Font Info:    Font shape `T1/phv/bx/n' in size <17.28> not available
+(Font)              Font shape `T1/phv/b/n' tried instead on input line 32.
+ (ausarbeitung.toc
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 3.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 3.
+ [2])
+\tf@toc=\write4
+
+(ausarbeitung.lof)
+\tf@lof=\write5
+ (ausarbeitung.lot [3])
+\tf@lot=\write6
+ (ausarbeitung.lol)
+\tf@lol=\write7
+ [4]
+LaTeX Font Info:    Font shape `T1/phv/bx/n' in size <14.4> not available
+(Font)              Font shape `T1/phv/b/n' tried instead on input line 84.
+ [5] [6]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 189.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 189.
+
+Overfull \hbox (4.2653pt too wide) in paragraph at lines 187--193
+\T1/ptm/m/n/12 Shader sind kur-ze Pro-gram-me, wel-che ent-we-der in As-sem-b-l
+er oder ei-ner Hoch-spra-che (Cg[][][] [[]],
+ []
+
+[7]
+LaTeX Font Info:    Try loading font information for T1+pcr on input line 234.
+ (E:\texmf\tex\latex\psnfss\t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
+psfig: searching ./gfx/shot_bunny.ps for bounding box
+psfig: including ./gfx/shot_bunny.ps 
+psfig: searching ./gfx/shot_fog.ps for bounding box
+psfig: including ./gfx/shot_fog.ps 
+psfig: searching ./gfx/shot_dusk.ps for bounding box
+psfig: including ./gfx/shot_dusk.ps 
+[8] [9]
+LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 276.
+ (./listings/simple.cg [10]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <10.95> on input line 18.
+LaTeX Font Info:    Try loading font information for OMS+ptm on input line 60.
+ (E:\texmf\tex\latex\psnfss\omsptm.fd
+File: omsptm.fd 
+)
+LaTeX Font Info:    Font shape `OMS/ptm/m/n' in size <10.95> not available
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 60.
+
+[11])
+Overfull \hbox (7.77pt too wide) in paragraph at lines 288--293
+\T1/ptm/m/n/12 Ein-stiegs-pro-ze-dur kön-nen be-lie-big an-de-re Va-ria-blen de
+-fi-niert wer-den (z.B. []\T1/pcr/m/n/12 ModelViewProj\T1/ptm/m/n/12 ).
+ []
+
+[12]
+Underfull \hbox (badness 10000) in paragraph at lines 415--416
+[]\T1/ptm/m/n/12 drei Va-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 415--416
+\T1/ptm/m/n/12 ria-ria-blen
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 415--416
+\T1/ptm/m/n/12 er-for-der-lich,
+ []
+
+
+Overfull \hbox (3.8299pt too wide) in paragraph at lines 403--419
+ [] 
+ []
+
+[13] [14] (./listings/template.cg [15]) (./listings/fragment.cg [16])
+Underfull \hbox (badness 10000) in paragraph at lines 552--553
+\T1/ptm/m/n/12 er-for-der-lich,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 560--562
+[]\T1/ptm/m/n/12 die letz-ten
+ []
+
+
+Underfull \hbox (badness 8075) in paragraph at lines 560--562
+\T1/ptm/m/n/12 bei-den Wer-te
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 560--562
+\T1/ptm/m/n/12 Zu-wei-sung
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 560--562
+\T1/ptm/m/n/12 ei-ner Va-ria-
+ []
+
+
+Underfull \hbox (badness 6493) in paragraph at lines 560--562
+\T1/ptm/m/n/12 blen auf die
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 560--562
+\T1/ptm/m/n/12 Aus-ga-be-wer-te
+ []
+
+
+Overfull \hbox (11.24739pt too wide) in paragraph at lines 547--565
+ [] 
+ []
+
+[17]
+psfig: searching ./gfx/shot_lighting.ps for bounding box
+psfig: including ./gfx/shot_lighting.ps 
+(./listings/lighting_settings.cfg) (./listings/lighting_parameters.xml [18])
+(./listings/lighting_operators.xml [19]) (./listings/lighting_template.cg
+[20])
+psfig: searching ./gfx/shot_lighting_planeinit.ps for bounding box
+psfig: including ./gfx/shot_lighting_planeinit.ps 
+psfig: searching ./gfx/shot_lighting_streifenmuster.ps for bounding box
+psfig: including ./gfx/shot_lighting_streifenmuster.ps 
+[21]
+psfig: searching ./gfx/shot_lighting_bunnyhighlight.ps for bounding box
+psfig: including ./gfx/shot_lighting_bunnyhighlight.ps 
+[22]
+psfig: searching ./gfx/shot_refract.ps for bounding box
+psfig: including ./gfx/shot_refract.ps 
+[23] (./listings/refract_settings.cfg) (./listings/refract_parameters.xml)
+[24] (./listings/refract_operators.xml) (./listings/refract_template.cg
+[25]) [26]
+psfig: searching ./gfx/shot_refract_varianten.ps for bounding box
+psfig: including ./gfx/shot_refract_varianten.ps 
+psfig: searching ./gfx/shot_refract_einspluseins.ps for bounding box
+psfig: including ./gfx/shot_refract_einspluseins.ps 
+(./listings/refractps_settings.cfg) [27] (./listings/refractps_parameters.xml)
+(./listings/refractps_operators.xml) (./listings/refractps_template.cg [28])
+psfig: searching ./gfx/shot_refract_ps1.ps for bounding box
+psfig: including ./gfx/shot_refract_ps1.ps 
+psfig: searching ./gfx/shot_refract_ps2.ps for bounding box
+psfig: including ./gfx/shot_refract_ps2.ps 
+[29]
+LaTeX Font Info:    Font shape `OMS/ptm/m/n' in size <12> not available
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 897.
+ (./listings/allvs_settings.cfg) (./listings/allps_settings.cfg) [30]
+(./listings/allvstex_settings.cfg)
+psfig: searching ./gfx/shot_all_fraktal.ps for bounding box
+psfig: including ./gfx/shot_all_fraktal.ps 
+
+Underfull \hbox (badness 10000) in paragraph at lines 925--925
+[][]\T1/ptm/m/n/12 Chaotische
+ []
+
+psfig: searching ./gfx/shot_all_glowinbunny.ps for bounding box
+psfig: including ./gfx/shot_all_glowinbunny.ps 
+
+Underfull \hbox (badness 10000) in paragraph at lines 932--932
+[][]\T1/ptm/m/n/12 Strahlender
+ []
+
+psfig: searching ./gfx/shot_all_planet.ps for bounding box
+psfig: including ./gfx/shot_all_planet.ps 
+
+Underfull \hbox (badness 10000) in paragraph at lines 938--938
+[][]\T1/ptm/m/n/12 Nicht ganz
+ []
+
+(./listings/allchaos_settings.cfg) [31] (./listings/allsalat_settings.cfg)
+psfig: searching ./gfx/shot_all_fraktal2.ps for bounding box
+psfig: including ./gfx/shot_all_fraktal2.ps 
+
+Underfull \hbox (badness 10000) in paragraph at lines 983--983
+[][]\T1/ptm/m/n/12 Organisches
+ []
+
+psfig: searching ./gfx/shot_all_schleife.ps for bounding box
+psfig: including ./gfx/shot_all_schleife.ps 
+
+Underfull \hbox (badness 10000) in paragraph at lines 989--989
+[][]\T1/ptm/m/n/12 Verfälschte
+ []
+
+psfig: searching ./gfx/shot_all_texture.ps for bounding box
+psfig: including ./gfx/shot_all_texture.ps 
+
+Underfull \hbox (badness 10000) in paragraph at lines 995--995
+[][]\T1/ptm/m/n/12 Kombinierte
+ []
+
+[32]
+Underfull \hbox (badness 10000) in paragraph at lines 1061--1061
+[][][] []$\T1/pcr/m/n/10 http : / / oss . sgi . com / projects / ogl-[]sample /
+ registry / NV / register _ combiners .
+ []
+
+[33] [34] (./listings/datatypes.xml) [35] (./listings/parameters.xml) [36]
+Overfull \hbox (0.18668pt too wide) in paragraph at lines 1191--1195
+[]\T1/ptm/m/n/12 Für die-sen Ope-ra-tor ist noch ein wei-te-rer Syn-tax de-fi-n
+iert. Die-ser ent-hält zu dem Command--
+ []
+
+(./listings/operators.xml [37]) (./listings/template.cg) [38]
+psfig: searching ./gfx/screenshot2.ps for bounding box
+psfig: including ./gfx/screenshot2.ps 
+[39] [40] [41] [42] (ausarbeitung.bbl) [43] (ausarbeitung.aux) ) 
+Here is how much of TeX's memory you used:
+ 5452 strings out of 95897
+ 71526 string characters out of 1195240
+ 139324 words of memory out of 1121597
+ 7924 multiletter control sequences out of 35000
+ 35292 words of font info for 46 fonts, out of 500000 for 1000
+ 14 hyphenation exceptions out of 607
+ 30i,12n,42p,243b,758s stack positions out of 1500i,500n,5000p,200000b,32768s
+
+Output written on ausarbeitung.dvi (43 pages, 279768 bytes).

@@ -1,0 +1,28 @@
+<?xml version="1.0" standalone="yes"?>
+<parameters>
+  <!-- v.xyz, normalVec und eyeToVert siehe Experiment 
+       Beleuchtungs Shader-->
+  <parameter>
+    <init>NONE</init>
+    <type>float</type>
+    <variable>theta</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.reflectVec.xyz</variable>
+    <access>OUT</access>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.refractVec.xyz</variable>
+    <access>OUT</access>
+  </parameter>
+    <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>OUT.fresnelTerm.xyz</variable>
+    <access>OUT</access>
+  </parameter>
+</parameters>

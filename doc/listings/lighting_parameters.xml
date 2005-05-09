@@ -1,0 +1,38 @@
+<?xml version="1.0" standalone="yes"?>
+<parameters>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>v.xyz</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>normalVec.xyz</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>eyeVec</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float3</type>
+    <variable>halfVec</variable>
+  </parameter>
+  <parameter>
+    <init>float3( 0.2, 0.2, 1.0 );</init>
+    <type>float3</type>
+    <variable>diffuseMaterial</variable>
+  </parameter>
+  <parameter>
+    <init>float3( .5, .5, 1.0 );</init>
+    <type>float3</type>
+    <variable>specularMaterial</variable>
+  </parameter>
+  <parameter>
+    <init>NONE</init>
+    <type>float</type>
+    <variable>animator</variable>
+  </parameter>
+</parameters>

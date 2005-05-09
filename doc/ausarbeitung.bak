@@ -1,0 +1,686 @@
+\documentclass[12pt,german,a4paper,titlepage]{scrartcl}
+\usepackage{times,ngerman,listings,color,psfig,alltt,verbatim}
+\lstset{basicstyle=\small}
+\lstset{tabsize=2,frameround=fttt,backgroundcolor=\color{sourcebg}}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[latin1]{inputenc}
+\usepackage[
+bookmarks,
+bookmarksopen=true,
+bookmarksnumbered=true,
+colorlinks=false
+]{hyperref}
+
+%MAKROS%
+\newcommand{\bn}[1]{\framebox(25.0,20.0)[c] {#1}}
+\newcommand{\see}[1]{(siehe Kapitel \ref{#1} auf Seite \pageref{#1})}
+
+\definecolor{sourcebg}{gray}{.80}
+
+\begin{document}
+\title{Evolution von Pixel-- und Vertex Shader Programmen\\[2mm]}
+\author{Markus Reinhardt}
+\subject{Projektpraktikum\\[5mm]
+Universität Würzburg\\
+Lehrstuhl für Informatik II\\
+Prof.\ Dr.\ Jürgen Albert\\[5mm]
+Betreuer: Dr.\ Marc Ebner}
+\date{\today}
+\maketitle
+\tableofcontents
+\listoffigures 
+\pagebreak
+\section{Einleitung}
+
+Der Bereich dreidimensionale Echtzeit--Computergrafik hat in den letzten Jahren
+eine rasante Entwicklung durchgemacht. Seit der Einführung von
+OpenGL~\cite{opengl:red,opengl:blue} im Jahr
+1993 sind in immer kürzeren Abständen leistungsfähigere Grafikkarten auf den
+Markt gekommen.
+
+Ein Motor für diese technologischen Fortschritte ist sicher die
+Computerspieleindustrie.  Es sollen immer realistischer künstliche Welten
+enstehen um die Illusion perfekt zu machen. Und die nötige Technik für diese
+virtuellen Realitäten wird ständig verbessert. Eine davon sind die Pixel-- und
+Vertex Shader. Mit diesen ist es möglich in Echtzeit sehr
+realistische Szenen wie z.B.  spiegelnde sich kräuselnde Wasseroberflächen oder
+Lichtbrechungen in einem Glaskörper darzustellen. 
+
+Das Ziel dieses Projektpraktikums ist es, herauszufinden inwieweit 
+sich Pixel-- bzw. Vertex Shader durch Evolutionäre Algorithmen~\cite{ea:ebner} 
+evolvieren 
+lassen. Ist es beispielsweise möglich durch einen Entwicklungsprozess die
+Obeflächenstruktur und das Aussehen von Wasser anzunähern?  Läßt sich durch
+Evolution ein Beleuchtungsmodell erzeugen, welches einen bisher in Echtzeit
+nicht möglichnen Realismus zeigt? Auf welche Art können verschiedene Texturen
+kombiniert werden? Was für Effekte entstehen, wenn man einen Shader, welcher das
+Reflektions-- und Refractionsmodell von Glaß nachbildet evolviert?
+
+Um diese Fragen zu klären werden Werkzeuge benötigt. Im Rahmen dieser
+Projektarbeit ist deshalb ein Programm entstanden, welches dem Benutzer sehr
+viel Freiheiten lassen soll. Durch Experimente könnte es damit möglich sein, die
+oben genannten Effekte zu erzeugen. Ein Teil dieses Dokuments wird sich deshalb
+auch damit befassen, wie das Programm bedient wird. Was es für
+Konfigurationsmöglichkeiten es bietet und wie es sich an spezielle
+Problemstellungen anpassen lässt.
+
+Ein weiterer Abschnitt  der Ausarbeitung wird sich mit den Erfahrungen befassen
+die durch bisherige Experimente gesammelt werden konnten. Hier ist dann auch
+Raum für die Frage, welche Probleme sich bei der Evolution von Shaderprogrammen
+ergeben.
+
+Im folgende Kapitel werden die Grundlagen von Evolutionären Algorithmen und
+Vertex-- bzw. Pixel Shadern behandelt, welche für das Verständins notwendig
+sind. Auf diesen Gebieten bereits erfahrene Benutzer können diesen Abschnitt
+überspringen.
+
+\section{Grundlagen}
+
+\subsection{Evolutionäre Algorithmen}
+Ein Evolutionärer Algorithmus ist eine Problemlösungsstrategie der Informatik.
+Die Idee dahinter ist, die natürliche Evolution zu simulieren und auf diese
+Weise schneller Ergebnissen zu finden. Ähnlich der Natur wird auch die
+Evolution im Computer mit Individuen durchgeführt. Hierbei handelt es allerdings
+nur um Objekte (z.B. Datensätze), welche eine Lösung für das Problem beschreiben.
+
+Jedes Individuum kann aufgrund seiner Eigenschaften einen Fitnesswert zugewiesen
+bekommen. Dies geschieht z.B. durch eine Funktion, welche aufgrund der Daten des
+einzelnen "`Lebewesens"' eine so genannten Fitnesswert ausrechnet. Im
+simulierten natürlichen Verlauf kommt es jetzt zur Fortpflanzung. Ganz nach
+Darwins Motto "`Survival of the Fittest"' werden die Individuen
+herausgesucht (Selektion), welche die Grundlage für die folgende Generation
+legen. Die Informationen (Gene) von zwei Individuen werden bei der virtuellen
+Fortpflanzung vermischt (Crossover) und Mutiert. Wie stark diese beiden
+Operationen Einfluss nehmen wird üblicherweise vor der Ausführung des
+Algorithmus festgelegt.
+
+\subsubsection{Repräsentation von Indiviuen}
+Die Informationen können auf unterschiedliche Art in den Individuum abgelegt 
+werden. Eine Möglichkeit ist die lineare Repräsentation. Hierbei werden einzelne 
+Parameter als Bit--String kodiert. So lassen sich zum Beispiel zehn Zahlenwerte, 
+die sich im Bereich von [0-255] liegen mit insgesamt 80 Bits kodieren. Für jeden
+einzelnen Wert werden schließlich 8 Bits benötigt. Die lineare Repräsentation
+eines solchen Individuums würde wie in Abbildung \ref{bitstring} aussehen.
+\begin{figure}
+  \centerline{
+  \bn{1}\bn{2}\bn{3}\bn{4}\bn{5}\bn{6}\bn{7}\bn{8}\bn{...}\bn{79}\bn{80}
+  }
+  \caption{Repräsentation eines Individuums als Bit--String}
+  \label{bitstring}
+\end{figure}
+Es handelt sich um eine Folge von 80 Bits, die als ganzes das Genom, also die 
+Gesamtheit der Erbanlagen eines virtuellen Lebewesens, darstellen.
+
+\subsubsection{Selektionsverfahren}
+\label{selektionsverfahren}
+Die Selektion eines Individuums wird anhand des Fitnesswertes durchgeführt.
+Hierzu gibt es unterschiedliche Mechanismen die im folgenden kurz aufgeführt
+werden. Die Werte in Klammern geben den entsprechenden Parameter in der
+Konfigurationsdatei an. In Experimenten kann die Auswahl eines anderen
+Selektionsverfahrens zu besseren Ergebnissen bzw. schneller zu einer Lösung
+führen.
+
+\paragraph{Rang Selektion (RANK)}
+Bei diesem Mechanismus wird jeweils immer das beste Individuum der Population
+ausgewählt. Es kommt demnach zu keiner Mischung unterschiedlicher
+Erbinformationen.
+
+\paragraph{Roulette--Rad Selektion (ROULETTE)}
+Diese Selektion basiert darauf, dass die Individuen proportional zu ihrer
+Fitness ausgewählt werden. Die Selektionswahrscheinlichkeit $p(i)$ eines
+Individuums $i$ berechnet sich hier folgendermaßen:
+$$p(i)=\frac{fitness(i)}{\sum_{j=1}^{|Population|}fitness(j)}$$
+
+\paragraph{Tournament Selektion (TOURNAMENT)}
+Hier werden aus der Population zufällig eine bestimmte Anzahl von Individuen
+ausgewählt. Diese treten nun gegeneinander in einem Turnier an, bei welchem
+jeweils das Individuum gewinnt, welches die größte Fitness hat.
+
+\paragraph{Uniforme Selektion (UNIFORM)}
+Dieser Selektionsmechanismus basiert nur auf Zufall. Jedes Individuum wird mit
+der selben Wahrscheinlichkeit ausgewählt.
+
+\paragraph{Stochastische Rest--Auswahl (SRS)}
+Diese Selektion verwendet einen zweistufigen Mechanismus. Zuerst wird die
+erwartete Anzahl der Nachkommen von jedem Individuum berechnet. Der ganzzahlig
+Bestandteil dieses Ergebnisses ist die Anzahl der Plätze in einer temporären
+Population, welche dieses Indiviuum sicher belegt. Die verbleibenden Positionen
+dieser Population werden nun von einem Individuum mit einer Wahrscheinlichkeit
+belegt, die dem fraktionalen Bestandteil der zuvor Berechneten Nachkommenzahl
+entspricht. Errechnet sich z.B. für ein Individuum $1,4$, so bekommt es einen
+Platz in der temporären Population und mit 40\% Wahrscheinlichkeit einen
+weiteren. Im zweiten Schritt wird aus der temporären Population mittels
+Uniformer Selektion ein Individuum ausgewählt.
+
+\paragraph{Deterministische Auswahl (DS)}
+Wie bei der Stochastischen Rest--Auswahl werden zuerst die zu erwartenden
+Nachkommen jedes Individuums berechnet. Die übrigen Plätze der temporären
+Population werden jedoch mit den Individuen gefüllt, die den höchsten
+fraktionalen Bestandteil bei dieser Nachkommenzahl haben. Die entgültige
+Selektion wird auch hier wieder uniform auf der temporären Population
+durchgeführt.
+
+\subsubsection{Crossover und Mutation}
+Sobald mit den oben genannten Selektionsmechanismen zwei Individuen selektiert
+wurden, kommt es zu einer virtuellen Fortpflanzung. Ziel hiervon ist es, die
+Informationen der beiden "`Eltern"' zu mischen. Dies geschieht durch die
+sogenannte Crossover Operation. Dabei werden die Zahlenfolgen, welche die
+Individuen repräsentieren mit einer bestimmten Wahrscheinlichkeit an mehreren zufälligen Positionen
+zerschnitten. Die einzelnen, jeweils gleich langen Teilstücke werden im
+Folgenden zwischen den Individuen ausgetauscht. Eine weitere Operation, welche
+das Informationsmaterial von Individuen variieren kann ist die Mutation. Diese
+wird ebenfalls mit einer bestimmten Wahrscheinlichkeit durchgeführt und ändert
+einen beliebigen Wert auf der Zahlenfolge in einen anderen.
+
+\subsection{Shaderprogramme}
+Shader sind kurze Programme, welche entweder in Assembler oder einer
+Hochsprache
+(Cg\footnote{http://developer.nvidia.com/page/cg\_main.html}~\cite{nvidia:cg},
+GLSL) geschrieben werden.  Sie können in der GPU\footnote{graphics processing
+unit} moderner Grafikkarten ausgeführt werden und haben den Vorteil, dass der
+Prozessor des PCs bei Geometrie-- und Pixelberechnungen entlastet wird.
+\subsubsection{Vertex Shader}
+Jede 3D Szene besteht aus einer Anzahl von Vektoren. Sie werden vor ihrer
+Darstellung an die Grafikkarte übermittelt. Das ist der Zeitpunkt zu dem die
+Vertexshader Programme zu Einsatz kommen.
+Diese kleinen Programme nehmen direkten Einfluss auf die Daten, welche einem
+Vektor zugeordnet sind. Das können z.B seine Koordinaten, sein Farbwert,
+Normalenvektor oder Texturkoordinaten sein.
+
+Basierend auf einem begrenzten Befehlssatz werden
+im Shaderprogramm Berechnungen ausgeführt. So ist es beispielsweise möglich die
+Position oder Gestalt eines Objektes zu ändern oder Beleuchtungsberechnungen
+basierend auf dem Normalenvektor dem Lichtvektor dem Kameravektor und den
+Materialeigenschaften der Oberfläche durchzuführen.
+
+Vertex Shader sind allerdings nicht grenzenlos leistungsfähig. Je nach Anzahl der
+Vektoren bzw. Performanz der GPU kann die Verwendung von komplexen
+Algorithmen schnell zu einem Leistungseinbruch führen. Zudem ist die Anzahl der
+Befehle, welche in einem Shaderprogramm verarbeitet werden können begrenzt. Bei
+älterenGrafikkarten 128, neuere 256. In der nächsten Grafikkartengeneration wird
+diese Limitierung zwar nahezu wegfallen, doch gerade bei Berechnungen von mehr
+als 256 Befehlen pro Vektor werden sich komplexe Szenen kaum in Echtzeit ausführen
+lassen.
+\subsubsection{Pixel Shader}
+Nachdem der Vertex Shader seine Algorithmen ausgeführt hat und von der
+Grafikkarte einige weiter Operationen ausgeführt wurden (Clipping,
+Rasterization,\ldots), kommt der Pixel Shader zum Einsatz. Dieser führt nun
+basierend auf den Ergebnissdaten des Vertex Shaders Operationen auf Texturen
+und
+Farbwerten durch. Mit Pixel Shadern läßt sich beispielsweise die Texturierung
+von Objekten beschleunigen. Ein weiteres Anwendungsgebiet ist das Bumpmapping,
+bei denen eine komplexe Oberflächenbeschaffenheit, welche zu viele Vektoren
+benötigen würde, mittels Texturen simuliert wird.
+In Abbildung \ref{fig:shader1} und \ref{fig:shader2} ist zu sehen, was mit Shadern möglich ist. Gerade aufwändige Berechnungen wie das Verhalten von Licht in Glaskörpern lassen sich sehr schnell und einfach durchführen. Als eindrucksvolle Präsentation für die Anwendung der Shadertechnik ist hier noch Abbildung \ref{fig:shader3} aufgenommen. Diese zeigt den aktuellen Stand der Technik, bei welchem die Darstellung von realistischen Haaren bzw. komplexe Obeflächenstrukturen wie Haut oder Leder problemlos möglich ist. Diese Screenshots stammen aus Demos von Nvidia welche frei im Internet\footnote{\url{http://developer.nvidia.com/object/cg_toolkit.html}}\footnote{\url{http://www.nzone.com/object/nzone_downloads_nvidia.html}} verfügbar sind.
+\begin{figure} 
+  \centerline{
+  \psfig{figure=./gfx/shot_bunny.ps,width=20em}}
+  \caption{Shader zur Simulation von Glaskörpern (Refraktion, Reflektion)}
+  \label{fig:shader1}
+\end{figure}
+\begin{figure} 
+  \centerline{
+  \psfig{figure=./gfx/shot_fog.ps,width=20em}}
+  \caption{Volumetrischer Nebel}
+  \label{fig:shader2}
+\end{figure}
+\begin{figure} 
+  \centerline{
+  \psfig{figure=./gfx/shot_dusk.ps,width=20em}}
+  \caption{"`Dusk"' Demo von Nvidia}
+  \label{fig:shader3}
+\end{figure}
+\subsection{Shader--Hochsprache Cg}
+\label{pos:cg}
+Die GPUs, welche die oben beschriebenen Shader ausführen, werden
+mittels einer Assembler ähnlichen Sprache programmiert. Nvidia, neben ATI
+einer der renomierten Grafikkartenhersteller, hat jedoch bald nach einführung
+der ersten programmierbaren Karten eine Hochsprache eingeführt. 
+Diese nennt sich Cg (C für Grafik) und ist dem echten C sehr ähnlich.
+
+Ein großer Vorteil von Cg ist, dass hiermit erstellte Programme immer
+auf die gerade verwendete Grafikkarte optimiert werden. Die Cg--Bibliothek,
+welche z.B. in OpenGL Programme eingebunden werden kann übersetzt den Quellcode zur
+Laufzeit für die vorhandene API (in diesem Fall OpenGL) und die verwendete
+Grafikkarte. Man muss deshalb bei einer neuen
+Hardwaregeneration lediglich die Cg--Bibliothek austauschen um deren
+Technologien nutzen zu können. 
+
+\subsubsection{Beispiel -- Beleuchtungsshader}
+Im folgenden soll kurz ein Vertex Shader, welcher in Cg geschrieben ist vorgestellt werden. Das Beispiel von Nvidia ist im Cg Toolkit enthalten (\textbf{simple.cg}).
+\lstinputlisting{./listings/simple.cg}
+Mithilfe der Kommentare und Kenntnis der Sprache C(++) oder auch Java läßt sich das
+obige Programm recht gut verstehen. In der Datenstruktur \verb!appin! werden
+die Vektordaten von der Anwendung übermittelt. Die Semantik--Schlüsselwörter
+\verb!POSITION! und \verb!NORMAL! machen dem Cg Compiler verständlich, welche
+Komponente eines Vektors in der jeweiligen Variablen gespeichert ist. Die
+Struktur \verb!vertout! ist nach dem gleichen Schema definiert. Hier handelt es
+sich jedoch um die Daten, welche der Vertex Shader an die Grafikkarte
+weitergibt. In der Methode \verb!main()! finden die eigentlichen Berechnungen
+statt. Als Argumente dieser Einstiegsprozedur können beliebig andere
+Variablen definieren werden (z.B. \verb!ModelViewProj!). Im OpenGL Programm müssen diese, im Gegensatz zu den vordefinierten Werten wie Position,
+Normalenvektor,\ldots, explizit an das Cg Programm übergeben werden. Vor dem
+Ende von \verb!main()! ist es erfordelich, dass die Ausgabeparameter
+(definiert in \verb!vertout!) einen Wert
+zugewiesen bekommen. Der Variablen \verb!OUT.HPosition! wird gleich zu Beginn
+einen Wert zugewiesen, weil bei Lichtberechnungen die Position nicht verändert
+wird. Einzig die Matrixmultiplikation zur Transformation der Modell-- in die
+Viewkoordinaten ist für jeden Vertex Shader zwingend erforderlich. Im weiteren
+Verlauf des Shaders wird der Farbwert berechnet, wie er sich anhand des
+Normalenvektors, des Lichtvektors, etc. ergibt. Für eine ausführliche Erklärung der Cg Shader Programmierung sei an dieser Stelle die Anleitung des Cg Toolkit\cite{nvidia:cg} verwiesen.
+
+\section{Evolution von Vertex-- und Pixel Shadern}
+Im Folgenden soll die Frage geklärt werden, wie sich diese beiden Technologien
+verbinden lassen. Für den Evolutionären Algorithmus wird eine spezielle
+Darstellung des Individuums benötigt. Andererseits ist diese Darstellung
+grundsätzlich nicht in einer Form, welche sich direkt als Pixel-- oder
+Vertex Shader verwenden lässt. Im Folgenden geht es um die Repräsentation eines
+Individuums und dessen Konvertierung in ein lauffähiges Programm.
+
+Was noch zu klären ist, ist die Art auf welche der Benutzer die Individuen
+bewertet. Er muss in den Ablauf des genetischen Algorithmus eingreifen und
+hiermit die sonst übliche Fitnessfunktion ersetzten können.
+
+\subsection{Repräsentation eines Programms als Individuum}
+Obwohl es durchaus Pakete für die Evolution von Algorithmen und Programmen
+(z.B.
+lilgp\footnote{\url{http://garage.cps.msu.edu/software/software-index.html\#lilgp}})
+gibt, ist die Entscheidung in diesem Fall auf eine lineare Repräsentation
+gefallen. Diese wird aus eine Folge von Integerwerten bestehen, welche bei der
+Evolution nicht auf die eizelnen Bits heruntergebrochen werden. Crossover wird
+demnach nur an den Grenzen von ganzen Zahlen (z.B. alle 8 Bit)
+durchgeführt.  Die Mutationen hat ebenfalls nur Einfluss auf Integer
+Werte. Eine lineare Repräsentation ausreicht ist in diesem Fall
+ausreichend, da auf die Verwendung von Schleifen bzw. Konditionen in den
+Shader Programmen zugunsten der Stabilität verzichtet wird. Es soll nicht
+vorkommen, dass die Grafikkarte bei der Ausführung des Effekts in einer
+Endlosschleife stecken bleibt. Zudem unterstützen nicht alle Grafikkarten
+diese Features.
+
+Wie können aber aus den Individuen bzw. Zahlenfolgen Programme entstehen? Die
+Idee hierbei ist folgende. Jede Programmiersprache besteht aus eine
+endlichen Menge von möglichen Befehlen und jedes Programm zudem aus einer
+bestimmten Anzahl von Variablen. Es ist somit möglich jedem Befehl bzw.
+jeder Variablen eine Zahl zuzuordnen und umgekehrt. Existiert so eine
+Folge aus Ganzzahlen und die vorher genannten Mengen, lässt sich der
+ersten Zahl genau ein Befehl zuordnen.  Von diesem ist bekannt wieviele
+Parameter er benötig werden(z.B. Summe $a=b+c$, 3 Parameter). Somit kann der
+Operator durch auffüllen mit den nächsten drei Zahlen, interpretiert als
+Variablen, vervollständigt werden.
+
+\subsubsection{Beispiel -- Erzeugung einer Befehlsfolge aus einem Individuum:}
+\label{pos:example1}
+In Tabelle \ref{tab:befehlvars} ist eine mögliche Befehls und Variablenmenge
+abgebildet. Hier werden die drei Operationen Addition, Multiplikation und Sinus
+definiert. Zudem sind vier Fließkommazahlen als Variablen angegeben. Diese
+Elemente werden von oben nach unten durchnummeriert. Hier
+ist z.B. der erste Befehl \verb!%1 = %2 + %3;! (Position 0) bzw.
+die zweite Variable \verb!float b = 0.2f;!(Position 1) und so fort.    
+
+Ein mögliches Individuum ist in Abbildung \ref{fig:indbsp1} zu sehen. Zur
+Übersetzung dieser Zahlenfolge in einen Shader wird nun der erste Wert gelesen
+und als Operator interpretiert. In diesem Fall steht eine Eins, d.h. der erste
+zu erzeugende Befehl ist der, welcher an Position Eins in der Befehlstabelle
+steht, \verb!float b = 0.2f;!. Durch die mit \verb!%[Ziffer]! markierten
+Platzhalter für Variablen ist klar, dass deren drei erfordelich sind, um einen
+gültigen Ausdruck zu erzeugen. Demnach werden die nächsten drei Werte als
+Variablen interpretiert und an die entsprechenden Stellen im Befehl eingesetzt.
+Die komplette Abarbeitung des Individuums ist in Tabelle \ref{tab:abarbeitung}
+verdeutlicht.
+\begin{table}
+  \begin{center}
+    \begin{tabular}{|c|l|l|}
+      \hline
+      Zähler&Befehle & Variablen\\
+      \hline\hline
+      0&\verb!%1 = %2 + %3;! & \verb!float a = 0.5f;!\\ 
+      1&\verb!%1 = %2 * %3;! & \verb!float b = 0.2f;!\\
+      2&\verb!%1 = sin( %2 );! & \verb!float c = 1.2f;!\\
+      3&& \verb!float d = 8.5f!\\
+      \hline
+    \end{tabular}
+  \end{center}
+  \caption{Beispiel einer Befehls und Variablenmenge}
+  \label{tab:befehlvars}
+\end{table}
+\begin{figure}
+  \centerline{
+  \bn{1}\bn{2}\bn{8}\bn{0}\bn{3}\bn{6}\bn{10}
+  }
+  \caption{Ein kurzes Individuum}
+  \label{fig:indbsp1}
+\end{figure}
+\begin{table}
+  \begin{center}
+    \begin{tabular}{|c|l|l|l|p{2.5cm}|}
+      \hline
+      Eingabe&interpretiert als&Wert&bisheriger Befehlsstring&Anmerkung\\
+      \hline\hline
+      1&Befehl 1&\verb!%1 = %2 * %3;!&\verb!%1 = %2 * %3;!&
+      drei Variablen erforderlich\\ 
+      2&Variable 2&\verb!c!&\verb!c = %2 * %3;!&\\ 
+      8&Variable 0&\verb!a!&\verb!c = a * %3;!&
+      $8\bmod4=0$\\ 
+      0&Variable 0&\verb!a!&\verb!c = a * a;!&
+      Befehl ist abgearbeitet\\ 
+      3&Befehl 0&\verb!%1 = %2 + %3;!&\verb!ABBRUCH!&
+      drei Variariablen erforderlich, aber nur zwei Zahlen übrig\\ 
+      \hline
+    \end{tabular}
+  \end{center}
+  \caption{Abbarbeitung der Zahlenfolge (Abbildung \ref{fig:indbsp1})}
+  \label{tab:abarbeitung}
+\end{table}
+
+\paragraph{}  
+Wie sich in dem obigen Beispiel gezeigt hat, ist es möglich auf diese Weise eine
+Zahlenreihe auf eine Befehlsfolge abzubilden. Es ist zu
+beachten, dass Zahlen, welche größer als die Mächtigkeit der jeweiligen
+Menge sind, durch Modulo begrenzt werden um nicht über die Grenzen der Menge hinauszulaufen. 
+
+Um eine Shader mit einer bestimmten
+Funktionalität der erzeugten, macht ein so kurzes Individuum wie in dem
+Beispiel natürlich wenig Sinn. Deshalb ist es möglich die länge der durch die
+Software erzeugten Individuen über die Konfigurationsdatei anzupassen
+\see{pos:settings}. Je größer die Individuen sind, desto längere Befehlsfolgen können entstehen.
+
+Ein letzter Punkt der bei der Umwandlung von Zahlenreihen in ein
+Programmfragment noch interessant ist, ist die Anzahl der Parameter,
+welche man für einen Befehl einliest. Eine Möglichkeit ist für jeden
+Befehl nur soviele Parameter einzulesen wie dieser benötigt. Die oben
+definierte Sinus Funktion (\verb!%1 = sin( %2 );!) benötigt genau zwei
+Parameter, die Addition benötigt drei. Das Problem bei dieser Methode ist
+jedoch, dass kleine Zahlenänderungen währen der Evolution unter Umständen sehr
+unterschiedliche Befehlsfolgen erzeugen. Angenommen vor dem
+Evolutionsschritt wurde eine Zahl als Sinus interpretiert und die
+folgenden zwei Werte als Parameter. Nach dem Crossover und der Mutation hat
+sich die erste Zahl verändert und steht jetzt für den Befehl Addition. Da
+diese einen Parameter mehr benötigt, verschiebt sich alles Folgende. Was
+vorher als Befehl interpretiert wurde, wird zum Parameter und umgekehrt. Aus
+diesem Grund sollte es möglich sein, für jeden
+Befehl die selbe Anzahl von Parametern einzulesen. Egal ob dieser alle
+benötigt oder nicht. Dazu muss nur die maximale Anzahl an Parametern, welche in der Befehlsmenge benötigt wird ermittelt werden. Im obigen Beispiel würde dies dazu führen, dass auch für die Sinus Funktion drei Parameter eingelsen werden. Es werden aber nur die ersten beiden verwendet. Die Wahl der Interpretationsmethode ist jedoch nicht fest vorgeschrieben. Sie läßt sich im Programm schalten.     
+
+\subsection{Erzeugung eines gültigen Cg Programms}
+Im vorherigen Abschnitt wurde gezweigt, wie sich ein Individuum als Folge von
+Befehlen interpretieren läßt. Leider ist dies noch kein lauffähiges gültiges Cg
+Programm. Dieses muss einen bestimmten Aufbau haben \see{pos:cg}, damit
+es von der Grafikkarte ausgeführt wird. 
+
+Um die vorher erzeugte
+Befehlsfolge als Shader ausführen zu können, ist es notwendig sie in ein bereits vorhandenes
+Grundgerüst eines Cg Programms einzubetten. Das läßt sich leicht mit einer
+Templatedatei realisieren. Diese enthält den grundsätzlichen Programmaufbau und
+zusätzlich eine Markierung (\verb!%GENERATED_SHADER%!), an welcher das durch das Individuum repräsentierte
+Programmfragment eingefügt wird. 
+
+\subsubsection{Beispiel -- Template Cg Datei}
+\lstinputlisting{./listings/template.cg}
+
+\subsection{Definition der Befehle und Variablen}
+\label{pos:befehlevariablen}
+Um die Befehls und Variablenmenge festzulegen werden XML Dateien verwendet.
+Dies ist sinvoll, da man so nicht auf de Syntax einer bestimmten
+Programmiersprache wie z.B. Cg festgelegt ist. Es sollte ohne weiteres möglich
+sein, Shader in anderen Sprachen zu erzeugen bzw. Experimente mit
+unterschiedlichen Befehlssätzen durchzuführen. Der exakte Umgang mit
+diesen Dateien ist im Anhang\see{pos:config} beschrieben. Bei der
+Variablendefinition ist es bei Cg wichtig Ausgabeparameter gesondert zu
+behandeln. Diese sollten nur am Ende des Programms einen Wert zugewiesen
+bekommen und sollten auch nicht auf der rechten Seite einer Zuweisung
+stehen. Deshalb hat die Konfigurationsdatei für die Parameter einen
+Qualifier, welcher normale Variablen (unmarkiert) und Ausgabeparamter (OUT)
+unterscheidet. Um die letztgenannten in die Evolution zu integrieren,
+werden von dem Individuum so viele Werte aufgespart, wie es
+Ausgabeparameter gibt.
+
+\subsubsection{Beispiel -- Zuweisung der Ausgabeparameter:}
+In Tabelle \ref{tab:befehlvars2} ist wieder eine Befehls und Variablenmenge
+abgebildet. Im Unterschied zum vorherigen Beispiel\see{pos:example1} besitzen hier zwei Variablen (\verb!OUT.postion\!, \verb!OUT.color\!) die Markierung \verb!OUT!. Die zur Evolution verwendbare Variablenemenge besteht nur aus den ersten beiden Parametern, Ausgabevariablen werden vorerst nicht berücksichtigt. Die Umwandlung findet auf die gleiche Weise wie im ersten Besipiel statt. Der Unterschied liegt am Ende der Abarbeitung und ist in Tabelle \ref{tab:abarbeitung2} aufgezeigt. Die letzten zwei Werte werden als Variablen interpretiert. Diese werden den Ausgabeparametern zugewiesen. Es entsteht folgendes Programmfragment.
+\begin{alltt}
+  \textbf{float4} a = (1.0f, 0.5f, 1.6f, 1.0);
+  \textbf{float4} b = (0.0f, 1.6f, 0.2f, 1.0);
+  a = a + b;
+  OUT.position = a;
+  OUT.color = b;
+\end{alltt}
+\begin{table}
+  \begin{center}
+    \begin{tabular}{|c|l|l|}
+      \hline
+      Zähler&Befehle & Variablen\\
+      \hline\hline
+      0&\verb!%1 = %2 + %3;! & \verb!float4 a = (1.0f, 0.5f, 1.6f, 1.0);!\\ 
+      1&\verb!%1 = %2 * %3;! & \verb!float4 b = (0.0f, 1.6f, 0.2f, 1.0);!\\
+      2&\verb!%1 = sin( %2 );! & \verb!float4 OUT.position; OUT!\\
+      3&& \verb!float4 OUT.color; OUT!\\
+      \hline
+    \end{tabular}
+  \end{center}
+  \caption{Beispiel einer Befehls und Variablenmenge mit Ausgabeparametern}
+  \label{tab:befehlvars2}
+\end{table}
+\begin{figure}
+  \centerline{
+  \bn{3}\bn{4}\bn{2}\bn{5}\bn{2}\bn{1}
+  }
+  \caption{Ein anderes kurzes Individuum}
+  \label{fig:indbsp2}
+\end{figure}
+\begin{table}
+  \begin{center}
+    \begin{tabular}{|c|l|l|l|p{2.5cm}|}
+      \hline
+      Eingabe&interpretiert als&Wert&bisheriger Befehlsstring&Anmerkung\\
+      \hline\hline
+      3&Befehl 0&\verb!%1 = %2 + %3;!&\verb!%1 = %2 * %3;!&
+      drei Variablen erforderlich, $3\bmod3=0$\\ 
+      4&Variable 0&\verb!a!&\verb!a = %2 + %3;!&
+      $4\bmod2=0$\\ 
+      2&Variable 0&\verb!a!&\verb!a = a + %3;!&
+      $2\bmod2=0$\\ 
+      5&Variable 1&\verb!b!&\verb!a = a + b;!&
+      Befehl ist abgearbeitet\\ 
+      2&Variable 0&\verb!a!&\verb!OUT.position = a;!&
+      die letzten beiden Werte werden für die Zuweisung einer Variablen
+      auf die Ausgabewerte benötigt.\\ 
+      1&Variable 1&\verb!b!&\verb!OUT.color = b;!&\\
+      \hline
+    \end{tabular}
+  \end{center}
+  \caption{Abbarbeitung der Zahlenfolge (Abbildung \ref{fig:indbsp2}) mit Ausgabeparameterzuweisung}
+  \label{tab:abarbeitung2}
+\end{table}
+\subsection{Initialisierung und Fitnessbewertung}
+\label{pos:bspausgabeparam}
+Zu Beginn der Evolution, werden lineare Repräsentationen der Individuen erzeugt.
+Jedes Gen, also in diesem Fall jede Integer Ganzzahl, wird in diesem Punkt
+zufällig initialisiert. Die erste Fitnessbewertung darf während der
+Iniitalisierung jedoch noch nicht durchgeführt werden. Vor einer Bewertung 
+müssen die Shader erzeugt und dem Benutzer präsentiert werden.
+Dieser kann nun jedem Effekt, den er herausstellen will mit einem Fitnesswert
+versehen. Es müssen nie alle dargestellten Vertex-- bzw. Pixel Shader bewertet
+werdem. Gerade wenn Programme nicht ausführbar sind sollten sie nicht in den
+Evolutionsprozess geraten. Die Fitnesswerte werden an den genetischen
+Algorithmus weitergereicht. Dieser kann jetzt den ersten Evolutionsschritt
+durchführen. Die Individuen der Population werden hierbei selektiert, gekreuzt
+und mutiert was zu einer neunen Generation führt. Diese wird wieder in Programme
+übersetzt und dargestellt. Die erneute Bewertung durch den Benutzer leitet den
+nächsten Evolutionsschritt ein.
+
+Folgendes ist bei der Verwendung von GAlib für die Evolution zu beachten.
+Üblicherweise erfolgt direkt nach der Iniitalisierung bzw. einem
+Evolutionsschritt die Fitnessbewertung der Population. Um das zu verhindern
+müssen die entsprechenden Stellen im Quellcode angepasst werden. Die auswertung
+der Fitnesswerte darf erst direkt vor dem Evolutionsschritt passieren, weil erst
+zu diesem Zeitpunkt eine Bewertung vom Benutzer vorliegt.
+
+\section{Experimente}
+
+\subsection{Evolution eines Beleuchtungs Shaders}
+
+\begin{appendix}
+
+  \section{Shader--Evolver}
+
+  \subsection{Systemvoraussetzungen}
+
+  \subsubsection*{Minimales System:}
+  \begin{itemize}
+    \item Prozessor der Intel Pentium/Celeron--Pro\-dukt\-fa\-mi\-lie, der AMD 
+      Athlon/Duron--Pro\-dukt\-fa\-mi\-lie oder kompatible mit 1200 MHz
+    \item 128 MB Arbeitsspeicher
+    \item Grafikkarte, welche die OpenGL Extension
+      GL\_ARB\_VERTEX\_PROGRAM\footnote{
+      \url{
+      http://oss.sgi.com/projects/ogl-sample/registry/ARB/vertex\_program.txt}}
+      \\und GL\_NV\_register\_combiners\footnote{
+      \url{
+      http://oss.sgi.com/projects/ogl-sample/registry/NV/
+      register\_combiners.txt}} 
+      (Üblicherweise Geforce 4x aufwärts) unterstützt
+  \end{itemize}
+
+  \subsubsection*{Empfohlenes System:}
+  \begin{itemize}
+    \item Prozessor Intel Pentium/Celeron--Pro\-dukt\-fa\-mi\-lie, der AMD 
+      Athlon/Duron--Pro\-dukt\-fa\-mi\-lie oder kompatible mit 2400 MHz
+    \item 256 MB Arbeitsspeicher
+    \item Grafikkarte, welche die OpenGL Extension
+      GL\_ARB\_VERTEX\_PROGRAM\footnote{
+      \url{
+      http://oss.sgi.com/projects/ogl-sample/registry/ARB/vertex\_program.txt}}
+      \\und GL\_ARB\_FRAGMENT\_PROGRAM\footnote{
+      \url{
+      http://oss.sgi.com/projects/ogl-sample/registry/ARB/fragment\_program.txt}} 
+      (Üblicherweise Geforce FX und Radeon 9500 aufwärts) unterstützt
+  \end{itemize}
+
+  \subsection{Konfigurationsdateien}
+  Die Anwendung ist so programmiert, dass es der Benutzer so viel Freiheiten wie
+  möglich bei der Gestaltung seiner Experimente hat. Zu diesem Zweck gibt es eine
+  Reihe von Konfigurationsdateien welche an die jeweiligen Bedürfnisse angepasst
+  werden können. Da es sich bei dem Shader--Evolver jedoch eher um ein Werkzeug
+  als um ein fertiges Produkt handelt ist zu beachten, dass eine falsche
+  verwendung dieser Dateien zu Abstürzen führen kann. 
+
+  \subsubsection{settings.cfg}
+  \label{pos:settings}
+  Diese Datei enthält Schlüssel/Wert Paare, welche zum Teil bereits in GALib
+  definiert sind. Manche Werte werden jedoch für den ganz normalen Programmablauf
+  benötigt.
+  \begin{itemize}
+    \item population\_size\\
+      Gibt die Größe der Population an. Diese Zahl muss in einem Bereich von 1-200
+      liegen. Es ist jedoch zu beachten, dass bei einer großen Population der
+      Speicher-- und Rechenbedarf der Anwendung sehr groß und die
+      Darstellung einzelner Individuen sehr klein wird.
+    \item genome\_size\\
+      Hier wird festgelegt, aus wieviel Integerwerten ein Individuum besteht.
+      Längere Individuen liefern im Allgemeinen eine größere Varianz der
+      Population. Wenn die generierten Shader allerdings zu lang werden, kann es
+      sein das sie nicht ausgeführt werden können.
+    \item mutation\_probability\\
+      Legt die Wahrscheinlichkeit fest mit welcher an einem Gen eine Mutation
+      auftritt. Bei der Verwendung von negativen Zahlen wird die
+      Wahrscheinlichkeit folgendermaßen festgelegt:
+      $$p_{mut}=\frac{{|mutation\_probability|}}{genome\_size}$$
+      Das heißt, wenn es werden pro individuum $|mutation\_probability|$ gene
+      mutiert.
+    \item crossover\_probability\\
+      Dies ist die Wahrscheinlichkeit, mit der es zu einem Crossover kommt.
+    \item selection\_method
+      Für diesen Schlüssel gibt es sechs mögliche Werte \see{selektionsverfahren}:
+      \begin{itemize}
+        \item RANK
+        \item ROULETTEWHEEL
+        \item TOURNAMENT
+        \item UNIFORM
+        \item SRS
+        \item DS
+      \end{itemize}
+    \item vertex\_shader\\
+      Falls diese Variable den Wert {\scshape[EVOLVE]} hat bedeutet dies, dass
+      Vertex Shader evolviert werden sollen. Anderenfalls muss hier eine gültige
+      Vertex Shader Quelldatei angegeben werden, die dargestellt werden soll.
+    \item pixel\_shader\\
+      Falls diese Variable den Wert {\scshape[EVOLVE]} hat bedeutet dies, dass
+      Pixel Shader evolviert werden sollen. Anderenfalls muss hier eine gültige
+      Pixel Shader Quelldatei angegeben werden, die dargestellt werden soll.
+    \item {\bfseries Wichtig}\\
+      Nur eine der beiden Variablen vertex\_shader und pixel\_shader darf den Wert 
+      {\scshape[EVOLVE]} haben.   
+
+    \item vertex\_shader\_config\_dir\\
+      Dies ist das Verzeichnis, in dem die Dateien datatypes.xml, parameters.xml,
+      operators.xml und template.cg für die Evolution von Vertex Shadern liegen.
+    \item pixel\_shader\_config\_dir\\
+      Dies ist das Verzeichnis, in dem die Dateien datatypes.xml, parameters.xml,
+      operators.xml und template.cg für die Evolution von Pixel Shadern liegen.
+  \end{itemize}
+
+  \subsubsection{datatypes.xml}
+  \label{pos:config}
+  \lstinputlisting{./listings/datatypes.xml}
+
+  Diese Konfigurationsdatei existiert, um zu vermeiden das in den folgenden
+  Dateien undefinierte Datentypen verwendet werden. Nur Werte die
+  zwischen den \verb!<type>! Elementen stehen werden in operators.xml
+  und parameters.xml als Datentypen akzeptiert. Der Datentyp
+  \verb!<type>OPEN</type>! hat eine besondere Bedeutung auf die später näher
+  eingegangen wird.
+
+  \subsubsection{parameters.xml}
+  \lstinputlisting{./listings/parameters.xml}
+  In dieser konfigurationsdatei sind die Parameter\see{pos:befehlevariablen}
+  definiert. Das Schema ist auch hier intuitiv. Jeder Parameter hat einen
+  Variablennamen (\verb!<variable!), einen Typ (\verb!<type>!, muss in
+  datatypes.xml definiert sein) und einen Initalwert (\verb!<init>!). Dies ist
+  der Wert, welchen der Parameter bei der Initialisierung im Cg Programm
+  zugeweisen bekommt. Wenn eine Initialisierung nicht notwendig ist, weil die
+  Variable z.B. bereits im Template definiert wurde, dann muss
+  \verb!<init>NONE</init>! verwendet werden. Ein zusätzliches Feld, welches bei
+  einem Parameter angegeben werden kann ist \verb!<access>!.
+  \verb!<access>OUT</access>! muss bei einem
+  Ausgabeparameter\see{pos:bspausgabeparam} angegeben werden. 
+  
+  \subsubsection{operators.xml}
+  \lstinputlisting{./listings/operators.xml}
+
+  \subsubsection{template.cg}
+  \lstinputlisting{./listings/operators.xml}
+  \subsection{Programmoberfläche}
+
+  \subsubsection{Befehlszeile}
+
+  \subsubsection{Speicherregister}
+
+  \subsubsection{Evolution}
+
+  \subsubsection{Undo Funktion}
+
+  \subsubsection{Tastaturbefehle}
+
+  \subsection{Ausgabedateien}
+
+  \section{Entwicklungsumgebung}
+
+  \subsubsection*{Compiler:}
+  gcc\footnote{\url{http://gcc.gnu.org/}} unter Linux bzw. Windows.
+
+  \subsubsection*{Software:}
+  Dev--C++\footnote{\url{http://www.bloodshed.net/dev/}}
+
+  \subsubsection*{Zusatzmodule:}
+  \begin{itemize}
+    \item OpenGL-- und GLUT--Bibliotheken~\cite{opengl:glut} für den jeweiligen Compiler.
+    \item CenterPoint - XML\footnote{\url{http://www.cpointc.com/XML/}}
+      zum einlesen der Opcode und Parameterbeschreibungen
+    \item GAlib\footnote{\url{http://lancet.mit.edu/ga/}} zur Evolution
+  \end{itemize}
+  \addcontentsline{toc}{section}{Literaturverzeichnis}
+  \bibliographystyle{unsrt}
+  \bibliography{mtk}
+\end{appendix}
+\end{document}
