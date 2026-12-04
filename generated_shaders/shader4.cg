@@ -1,0 +1,32 @@
+struct vertout {
+  float4 position : POSITION;
+  float4 color0 : COLOR0;
+  float4 texcoord0 : TEXCOORD0;
+  float4 texcoord1 : TEXCOORD1;
+};
+
+
+struct pixout {
+  float4 color : COLOR;
+};
+
+pixout main(vertout IN, uniform sampler2D tex0, 
+  uniform sampler2D tex1, uniform samplerCUBE environmentMaps[2] ) {
+  pixout OUT;
+  float4 col = IN.color0;
+  float4 text0 = tex2D(tex0, (float3)IN.texcoord0 );
+  float4 text1 = tex2D(tex1, (float3)IN.texcoord1 );
+
+  col = text0;
+  col = col * col;
+  text1 = text1 - text0;
+  col = col + text1;
+  text1 = text1 * col;
+  col = col - text0;
+  text1 = text1 - text1;
+  text0 = text0;
+  text0 = text0 + text1;
+  OUT.color = text0;
+
+  return OUT;
+}
