@@ -12,16 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # etch's DNS resolver fails on the runner, so resolve the archive on the host
-      # and hand the address to the container through /etc/hosts
+      # etch's 32-bit glibc opens sockets through the old socketcall syscall, which
+      # Docker's seccomp profile on the runner rejects (ENOSYS); apt then cannot connect
       - name: Build in a Debian etch container
-        run: |
-          ip=$(getent ahostsv4 archive.debian.org | awk 'NR==1 {print $1}')
-          echo "archive.debian.org -> $ip"
-          docker run --rm --platform linux/386 \
-            --add-host "archive.debian.org:$ip" \
-            -v "$PWD:/src" -w /src \
-            debian/eol:etch bash ci/build-linux.sh
+        run: >
+          docker run --rm --platform linux/386
+          --security-opt seccomp=unconfined
+          -v "$PWD:/src" -w /src
+          debian/eol:etch bash ci/build-linux.sh
 
       - uses: actions/upload-artifact@v7
         with:
