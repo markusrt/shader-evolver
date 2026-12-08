@@ -5,8 +5,10 @@
 #   docker run --rm --platform linux/386 -v "$PWD:/src" -w /src debian/eol:etch bash ci/build-linux.sh
 set -euo pipefail
 
-# etch's archive keys expired long ago, hence --force-yes
+# etch's archive keys expired long ago, hence --force-yes. apt-get update exits
+# non-zero because of the expired keys, so check for the package lists instead.
 apt-get update -qq || true
+ls /var/lib/apt/lists/*etch_main_binary-i386_Packages* >/dev/null
 apt-get install -y -qq --force-yes g++-3.3 make freeglut3-dev libgl1-mesa-dev \
   libglu1-mesa-dev libxmu-dev libxi-dev file >/dev/null
 
