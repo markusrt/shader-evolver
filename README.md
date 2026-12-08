@@ -23,6 +23,36 @@ Lehrstuhl für Informatik II of the University of Würzburg, Germany. The idea o
 using evolutionary computing to generate shaders came from Dr. Marc Ebner;
 Prof. Dr. Jürgen Albert supervised the practical.
 
+## Publication
+
+The system and its experiments were published at EuroGP 2005:
+
+> Marc Ebner, Markus Reinhardt, Jürgen Albert. **Evolution of Vertex and Pixel Shaders.**
+> In: Genetic Programming, 8th European Conference, EuroGP 2005, Lausanne, Switzerland.
+> Lecture Notes in Computer Science, vol. 3447, pp. 261–270. Springer, 2005.
+> [doi:10.1007/978-3-540-31989-4_23](https://doi.org/10.1007/978-3-540-31989-4_23)
+
+```bibtex
+@inproceedings{EbnerReinhardtAlbert2005,
+  author    = {Marc Ebner and Markus Reinhardt and J{\"u}rgen Albert},
+  editor    = {Maarten Keijzer and Andrea Tettamanzi and Pierre Collet and
+               Jano I. van Hemert and Marco Tomassini},
+  title     = {Evolution of Vertex and Pixel Shaders},
+  booktitle = {Genetic Programming, 8th European Conference, EuroGP 2005},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {3447},
+  pages     = {261--270},
+  publisher = {Springer},
+  address   = {Berlin, Heidelberg},
+  year      = {2005},
+  doi       = {10.1007/978-3-540-31989-4_23}
+}
+```
+
+GitHub's "Cite this repository" button uses the same reference from
+[CITATION.cff](CITATION.cff). The BibTeX entry of 2005 is in
+[doc/bibentry.txt](doc/bibentry.txt).
+
 ## Documentation
 
 The original manual and project report are on the

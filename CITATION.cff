@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the EuroGP 2005 paper below."
+title: Shader-Evolver
+abstract: Interactive evolution of Cg vertex and pixel shaders with a genetic algorithm.
+type: software
+authors:
+  - family-names: Reinhardt
+    given-names: Markus
+license: Zlib
+repository-code: https://github.com/markusrt/shader-evolver
+url: https://markusrt.github.io/shader-evolver/
+date-released: 2005-05-09
+preferred-citation:
+  type: conference-paper
+  title: Evolution of Vertex and Pixel Shaders
+  authors:
+    - family-names: Ebner
+      given-names: Marc
+    - family-names: Reinhardt
+      given-names: Markus
+    - family-names: Albert
+      given-names: Jürgen
+  editors:
+    - family-names: Keijzer
+      given-names: Maarten
+    - family-names: Tettamanzi
+      given-names: Andrea
+    - family-names: Collet
+      given-names: Pierre
+    - family-names: van Hemert
+      given-names: Jano
+    - family-names: Tomassini
+      given-names: Marco
+  collection-title: "Genetic Programming, 8th European Conference, EuroGP 2005"
+  collection-type: proceedings
+  conference:
+    name: EuroGP 2005
+    city: Lausanne
+    country: CH
+  volume-title: Lecture Notes in Computer Science
+  volume: 3447
+  issn: 0302-9743
+  isbn: 978-3-540-25436-2
+  start: 261
+  end: 270
+  publisher:
+    name: Springer
+    city: Berlin, Heidelberg
+  year: 2005
+  doi: 10.1007/978-3-540-31989-4_23
+  url: https://doi.org/10.1007/978-3-540-31989-4_23

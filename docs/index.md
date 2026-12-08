@@ -17,6 +17,14 @@ Markus Reinhardt built it in 2004 during a three-month practical at the
 Lehrstuhl für Informatik II of the University of Würzburg, supervised by
 Dr. Marc Ebner, who had the idea, and Prof. Dr. Jürgen Albert.
 
+## Publication
+
+Marc Ebner, Markus Reinhardt, Jürgen Albert. **Evolution of Vertex and Pixel
+Shaders.** In: Genetic Programming, 8th European Conference, EuroGP 2005,
+Lausanne, Switzerland. Lecture Notes in Computer Science, vol. 3447,
+pp. 261–270. Springer, 2005.
+[doi:10.1007/978-3-540-31989-4_23](https://doi.org/10.1007/978-3-540-31989-4_23)
+
 ## Documentation
 
 The pages below are converted from the original LaTeX documents; the text is
