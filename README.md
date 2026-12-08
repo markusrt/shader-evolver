@@ -74,8 +74,12 @@ because the bundled CenterPoint XML library (`lib/linux/libcslxml.a`) is a
 build therefore runs in an i386 Debian etch container with g++ 3.3:
 
 ```sh
-docker run --rm --platform linux/386 -v "$PWD:/src" -w /src debian/eol:etch bash ci/build-linux.sh
+docker run --rm --platform linux/386 --security-opt seccomp=unconfined \
+  -v "$PWD:/src" -w /src debian/eol:etch bash ci/build-linux.sh
 ```
+
+etch's 32-bit C library opens network sockets through an old system call that
+Docker's default seccomp profile rejects on some hosts, hence `seccomp=unconfined`.
 
 This produces `bin/evovs` and `dist/shader-evolver-linux-i386.tar.gz`. The
 [Build workflow](.github/workflows/build.yml) runs the same command on every

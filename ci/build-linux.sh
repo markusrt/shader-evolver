@@ -2,7 +2,8 @@
 # Builds the unchanged 2004 sources with a toolchain of that era: Debian etch (i386)
 # with g++ 3.3, which is ABI compatible with the prebuilt GCC 3.2 library
 # lib/linux/libcslxml.a. Run from the repository root:
-#   docker run --rm --platform linux/386 -v "$PWD:/src" -w /src debian/eol:etch bash ci/build-linux.sh
+#   docker run --rm --platform linux/386 --security-opt seccomp=unconfined \
+#     -v "$PWD:/src" -w /src debian/eol:etch bash ci/build-linux.sh
 set -euo pipefail
 
 # etch's archive keys expired long ago, hence --force-yes. apt-get update exits
