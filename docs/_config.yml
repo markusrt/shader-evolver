@@ -1,0 +1,6 @@
+title: Shader-Evolver
+description: Interactive evolution of Cg vertex and pixel shaders (2004)
+theme: jekyll-theme-cayman
+lang: en
+kramdown:
+  math_engine: mathjax
