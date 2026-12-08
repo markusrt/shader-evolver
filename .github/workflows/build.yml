@@ -12,9 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # The runner's resolver setup does not work for etch's glibc, so pass DNS servers
       - name: Build in a Debian etch container
         run: >
           docker run --rm --platform linux/386
+          --dns 8.8.8.8 --dns 1.1.1.1
           -v "$PWD:/src" -w /src
           debian/eol:etch bash ci/build-linux.sh
 
